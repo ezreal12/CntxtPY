@@ -1,0 +1,2808 @@
+# Compressed Knowledge Graph
+# Instructions for LLM:
+# - Data is compressed using abbreviations.
+# - Use the codebook to map abbreviations back to terms.
+# - Each line represents a node or link.
+# - Node lines start with 'N' and are in the format:
+#   N|ID|ATTR1=VAL1;ATTR2=VAL2;...
+# - Link lines start with 'L' and are in the format:
+#   L|SOURCE|RELATION|TARGET
+# - Attributes and values are abbreviated using the codebook.
+# - Nested structures are represented with brackets:
+#   - Lists: [VAL1,VAL2,...]
+#   - Dicts: {KEY1:VAL1,KEY2:VAL2,...}
+# Codebook:
+# T1:
+# T10:"""
+    Checks if the input string contains "pass" and its length is less than the specified max_length.
+
+    Args:
+        input_string (str): The string to check.
+        max_length (int, optional): The maximum allowed length for the string. Default is 10.
+
+    Returns:
+        bool: True if the string contains "pass" and its length is less than max_length, False otherwise.
+    """
+# T100:# persist_directory="chroma_self_query_store",
+# T1000:order_detail_list
+# T1001:order_str
+# T1002:os
+# T1003:os.getenv('BASE_URL')
+# T1004:os.getenv('IGNORE_LIST', [])
+# T1005:os.getenv('PROJECT_PATH')
+# T1006:os.path.abspath(directory_path)
+# T1007:os.path.join(directory, f"log_{timestamp}.txt")
+# T1008:os.path.join(file_path, file_name)
+# T1009:os.path.join(log_dir, "log.txt")
+# T101:# snowflake-arctic-embed2:latest, nomic-embed-text:latest
+# T1010:os.path.split(file_path)
+# T1011:other
+# T1012:output
+# T1013:override
+# T1014:page_content
+# T1015:param directory_path: 절대 경로의 디렉토리
+    :param extensions: 검색할 파일 확장자 목록 (예: ['.py', '.java'])
+    :param ignore_list: 제외할 하위 디렉토리 목록 (절대 경로로)
+    :return: 파일 목록 (절대 경로로 작성된 리스트)
+    """
+    if extensions is None:
+        extensions
+# T1016:parameters
+# T1017:path
+# T1018:persist_directory
+# T1019:pickle
+# T102:# vector 리트리버 metadatas=[{"source": 2}] * len(docs_list)
+# T1020:pickle.dump(obj, file)
+
+    return full_path
+
+def load_object(file_name, file_path
+# T1021:pipenv
+# T1022:plan
+# T1023:print_state
+# T1024:project_doc
+# T1025:project_path
+# T1026:project_root
+# T1027:purpose
+# T1028:py
+# T1029:py_file_paths
+# T103:# 디렉토리 순회
+# T1030:question
+# T1031:rag_doc_str
+# T1032:rag_module
+# T1033:rag_module.create_retriever(docs_list,embedding)
+# T1034:rag_module.py
+# T1035:read_file
+# T1036:read_file_to_string
+# T1037:remove_newlines
+# T1038:replace_slashes
+# T1039:requirement
+# T104:# 사용 : docs = ensemble_retriever.invoke(question)
+# T1040:result
+# T1041:result.split('\n', 1)[1]
+# T1042:retriever
+# T1043:retriever.invoke(test_q)
+# T1044:retrievers
+# T1045:retriver
+# T1046:return_type
+# T1047:run_agent
+# T1048:save_doc_file_list
+# T1049:save_item
+# T105:# 시스템 프롬프트 정의
+# T1050:save_object
+# T1051:save_to_file
+# T1052:save_to_log_file
+# T1053:sorce_list
+# T1054:source_file
+# T1055:source_files
+# T1056:split_parts[1]
+# T1057:state
+# T1058:state["new_file"]
+# T1059:state["new_file"] + state["update_file"]
+# T106:# 필요한 경우 무시할 파일/폴더 목록 추가
+# T1060:state["order"]
+# T1061:state["order_detail"]
+# T1062:state["order_detail_list"]
+# T1063:state["project_root"]
+# T1064:state["source_file"]
+# T1065:state["update_file"]
+# T1066:str
+    project_root: str
+    order: str
+    order_detail: str
+    order_detail_list: List[str]
+    plan: str
+    need_read_file: bool
+    source_file: List[str]
+    new_file: List[str]
+    update_file: List[str]
+
+def print_state(state):
+    log("Current State Contents:")
+    print("-" * 50)
+    for key, value in state.items():
+        print(f"📌 {key}:")
+        if isinstance(value, list):
+            if not value:
+                print("   Empty list")
+            else:
+                for item in value:
+                    print(f"   • {item}")
+        else:
+            if value:
+                print(f"   {value}")
+            else:
+                print("   Empty")
+    print("-" * 50)
+
+def analyze_user_requests(state):
+    order
+# T1067:str_util
+# T1068:str_util.format_string_list(err_log['error_file_list'])
+# T1069:str_util.py
+# T107:# 하드코딩된 프로젝트 경로 입력
+# T1070:str_util.remove_newlines(file_str)
+# T1071:str_util.replace_slashes(project_root)
+# T1072:strings
+# T1073:switch_mode
+# T1074:switch_mode.get(mode, None)
+# T1075:system_prompt
+# T1076:system_prompt.format(json_str=json_str)
+# T1077:tags
+# T1078:test_code
+# T1079:test_files/code_query_rag.py
+# T108:# 확장자 필터링
+# T1080:test_files/e_rag_test.py
+# T1081:test_files/g_rag_test.py
+# T1082:test_files/g_rag_test2.py
+# T1083:test_files/read_test.py
+# T1084:test_q
+# T1085:test_str
+# T1086:text
+# T1087:text1
+# T1088:text2
+# T1089:timestamp
+# T109:### Analysis Steps:
+# T1090:translator_agent
+# T1091:translator_agent_module
+# T1092:translator_agent_module.get_translator_agent_chain(low_level_model)
+# T1093:translator_agent_module.py
+# T1094:try
+# T1095:type
+# T1096:type_hint
+# T1097:typing_extensions
+# T1098:unnamed_integration
+# T1099:update_code
+# T11:"""
+    Creates a new source file with the given content at the specified path.
+    Ensures intermediate directories are created if they don't exist.
+    If a directory is provided instead of a file path, only the directory is created.
+
+    Args:
+        file_path (str): The full path to the file (including directories).
+        content (str): The content to write to the file.
+        append (bool): If True, appends to the file if it exists. If False, overwrites the file.
+
+    Returns:
+        None
+    """
+# T110:### Class: FlaskApp
+# T1100:update_file
+# T1101:url
+# T1102:user_input
+# T1103:user_prompt
+# T1104:user_request_agent
+# T1105:user_request_agent.invoke({"user_requirement": order})
+# T1106:user_request_list
+# T1107:utf-8
+# T1108:value
+# T1109:variable
+# T111:### Function: __main__
+# T1110:vectorestore
+# T1111:vectorstore
+# T1112:verbose
+# T1113:version
+# T1114:workflow
+# T1115:workflow.compile()
+# T1116:write_source_file
+# T1117:{
+# T1118:{'file_name': file_path, 'file_text': file_str, 'document': llm_document}
+# T1119:{docs}")
+        for doc in docs:
+            new_rag_doc_str
+# T112:### Function: index()
+# T1120:{docs}")
+    # snowflake-arctic-embed2:latest, nomic-embed-text:latest 
+    # ollama_embeddings
+# T1121:{err_log['error_file_list']}")
+        return {"order_detail_list": err_log['error_file_list'], "order_detail": err_log_str}
+    
+
+def read_file(state):
+    order_detail_list
+# T1122:{err_log}
+    """)
+
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt
+# T1123:{file_list}")
+    mode
+# T1124:{json_docs_list}")
+    docs
+# T1125:{len(docs_list)}")
+    elif (old_doc_list !
+# T1126:{metadata_field_info}")
+    print(f"Document content description: {document_content_description}")
+    retriever
+# T1127:{new_rag_doc_str}")
+            rag_doc_str
+# T1128:{order_detail_list}")
+    log(f"source_file: {source_file}")
+    log(f"project_root: {project_root}")
+    log(f"docs_file_name: {docs_file_name}")
+    
+    if len(source_file)
+# T1129:{order}, mode: {mode}")
+    if mode
+# T113:### Function: login()
+# T1130:{rag_doc_str}")
+    log(f"RAG 쿼리 완료, 최종 문서 길이: {len(rag_doc_str)}")
+    log("read_file 함수 종료")
+    return {"project_doc": rag_doc_str}
+        
+
+    
+def input_master(state):
+    global mode
+    if mode
+# T1131:{user_request_list['requirement']}")
+        return {"order_detail_list": user_request_list['requirement'], "order_detail": user_request_str}
+    else:
+        err_log
+# T1132:{user_requirement}
+    """)
+
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt
+# T1133:길이
+# T1134:반환
+# T1135:사용
+# T1136:입력
+# T114:### Function: mypage()
+# T115:### Function: signup()
+# T116:### Guidelines:
+# T117:### Output Format:
+# T118:### Task:
+# T119:### Task:
+        1. **Remove unnecessary information:**
+        - Eliminate redundant text, such as repetitive paths, debug messages, or environment setup details.
+        - Focus on keeping only relevant parts of the log.
+
+        2. **Extract essential information:**
+        - Identify key error messages, error codes, and relevant parts of the stack trace.
+        - **Include absolute file paths whenever they appear in the log.** Do not remove or truncate absolute file paths as they are critical for debugging.
+    """)
+
+    # 사용자 프롬프트 정의
+    user_prompt
+# T12:"""
+    Extracts text between the first and second occurrences of ``` in the input string.
+    If there are fewer than two ``` sequences, removes all ``` from the string.
+    Additionally, removes everything before the first newline character (inclusive).
+
+    Args:
+        input_string (str): The input string to process.
+
+    Returns:
+        str: Extracted text after processing.
+    """
+# T120:#### TODO !!!
+# T121:#file_util.save_object(new_doc, docs_file_name)
+# T122:#nomic-embed-text:latest
+# T123:#print(f"Created retriever: {retriever}")
+# T124:#run_agent("What is Hello World?")
+# T125:#run_agent(order_str)
+# T126:#test_q = "What is the source code that serves as the main program in this project?"
+# T127:'a' if append else 'w'
+# T128:'utf-8') as file:
+# T129:(
+# T13:"""
+    Groups .py files by their directories and returns a compact string representation.
+
+    Args:
+        py_file_paths (list): A list of full paths to .py files.
+
+    Returns:
+        str: A compact string representation of grouped .py files by directory.
+    """
+# T130:*
+# T131:.lock
+# T132:.txt
+# T133://medium.com/data-science-in-your-pocket/graphrag-using-langchain-31b1ef8328b9
+
+from langchain_community.chat_models import ChatOllama
+from dotenv import load_dotenv
+import os
+from langchain_experimental.graph_transformers import LLMGraphTransformer
+import networkx as nx
+from langchain.chains import GraphQAChain
+from langchain_core.documents import Document
+from langchain_community.graphs.networkx_graph import NetworkxEntityGraph
+
+load_dotenv(override
+# T134:0
+# T135:1
+# T136:1. **Analyze the Input:** Identify all distinct issues mentioned in the log data, where each issue corresponds to a specific error or problem described in the logs.
+        2. **Extract and Summarize:** For each distinct issue, compile the error details into a single string. Ensure the string is clear and accurately represents the issue while maintaining readability.
+        3. **Format as JSON Array:** Create a JSON Array where each element is a string corresponding to one distinct issue described in the logs.
+
+        **Constraints:**
+        - Each string should represent only one specific issue, even if it appears multiple times in the log data.
+        - Ensure that the output is clear, concise, and well-organized.
+        - The number of strings in the JSON Array should match the number of distinct issues in the log data.
+
+        If the user provides partial or ambiguous data, ask clarifying questions to ensure accurate processing.
+
+        **Output:**
+        ```json
+        {json_str}
+        ```
+    """)
+    
+    system_prompt
+# T137:1. **Extract Key Requirements**: Identify the primary objectives and problems from the user's input.
+        2. **Define Functional Requirements**: Recognize the main functionalities and sub-features needed.
+        3. **Define Non-Functional Requirements**: Define requirements related to performance, security, scalability, maintainability, etc.
+        4. **Determine Priorities and Dependencies**: Analyze the importance of each requirement and its relationship to other requirements.
+        5. **Structure the Output**: Organize the analyzed content into a JSON format.
+
+        ### Output Format:
+        Follow the JSON structure below for your output:
+        ```json
+        {json_str}
+        ```
+
+        ### Guidelines:
+        - Break down each requirement into the smallest possible components.
+        - Avoid ambiguous language.
+        - Separate non-functional requirements (e.g., security, performance) from functional ones and describe them in detail.
+        - Reflect the user's needs while enhancing and clarifying them as an expert.
+    """)
+    
+    system_prompt
+# T138:1. Identify and exclude repeated sentences, phrases, or content that appear in both documents.
+        2. Retain and include all other unique content from both documents.
+    """)
+    # 사용자 프롬프트 정의
+    user_prompt
+# T139:1. The junior developers on your team are not smart developers. Make the problem as easy as possible and explain it clearly.
+        2. Understand the client's request and provide a solution involving modifications to existing code or the creation of new code.
+        3. Clearly explain how the new code integrates with the existing codebase and analyze its impact on the overall system.
+        4. Explicitly reference all source files with their **absolute paths** for clarity.
+        5. Ensure the plan is detailed and actionable enough for junior developers to begin coding immediately based on your instructions.
+        6. Outline the sequence of tasks clearly, and if necessary, include potential challenges and their solutions.
+        7. Be sure to present the structure in which each file is connected.
+        8. Be sure to define the command that runs the project or the file that runs the project.
+        9. Attach information about the connection structure and parameters of the function to be modified or added.
+        10. Attach at least one line of explanation about what each pseudocode is.
+        11. Do not write documents in any arbitrary format, such as JSON or XML. Be sure to write complete documents in natural language.
+    """)
+
+    # 사용자 프롬프트 정의
+    user_prompt
+# T14:"""
+    Loads and deserializes an object from a file.
+
+    Args:
+        file_name (str): The name of the file to load.
+        file_path (str): The path of the directory where the file is located.
+
+    Returns:
+        any: The deserialized Python object, or None if the file does not exist or cannot be read.
+    """
+# T140:10
+# T141:10):
+# T142:101
+# T143:103
+# T144:104
+# T145:107
+# T146:11
+# T147:111
+# T148:112
+# T149:115
+# T15:"""
+    Logs a message with timestamp and optionally saves it to a file.
+    
+    Args:
+        msg: The message to log
+        save_to_file (bool): Whether to save the log to a file
+    """
+# T150:12
+# T151:120
+# T152:122
+# T153:125
+# T154:128
+# T155:13
+# T156:138
+# T157:14
+# T158:140
+# T159:142
+# T16:"""
+    Reads the content of a file and returns it as a string.
+
+    Args:
+        file_path (str): The absolute path of the file to read.
+
+    Returns:
+        str: The content of the file as a string.
+
+    Raises:
+        FileNotFoundError: If the file does not exist.
+        ValueError: If the file path is not an absolute path.
+    """
+# T160:146
+# T161:15
+# T162:156
+# T163:16
+# T164:167
+# T165:168
+# T166:169
+# T167:17
+# T168:176
+# T169:179
+# T17:"""
+    Removes all newline (\n) and carriage return (\r) characters from the input string.
+
+    Args:
+        input_string (str): The input string to process.
+
+    Returns:
+        str: The string with all newline and carriage return characters removed.
+    """
+# T170:18
+# T171:183
+# T172:185
+# T173:186
+# T174:19
+# T175:193
+# T176:2
+# T177:20
+# T178:202
+# T179:208
+# T18:"""
+    Replaces all '/' characters in the input string with '_'.
+
+    Args:
+        input_string (str): The input string to process.
+
+    Returns:
+        str: The string with all '/' replaced by '_'.
+    """
+# T180:21
+# T181:211
+# T182:214
+# T183:218
+# T184:22
+# T185:23
+# T186:24
+# T187:241
+# T188:25
+# T189:263
+# T19:"""
+    Retrieve an item from save_doc_file_list by file_name.
+    
+    :param file_name: The name of the file to search for.
+    :param save_doc_file_list: The list of documents.
+    :return: The item with the matching file_name, or None if not found.
+    """
+# T190:265
+# T191:269
+# T192:277
+# T193:27b-instruct-q6_K, 
+# -----> GRAG에 임베딩 모델은 쓰면안됨. 챗기능 지원 필요 : snowflake-arctic-embed2:latest, nomic-embed-text:latest 
+llm
+# T194:28
+# T195:29
+# T196:291
+# T197:295
+# T198:3
+# T199:300
+# T2:"""
+# T20:"""
+    Returns a list of all .py files in the given directory and its subdirectories.
+
+    Args:
+        directory_path (str): The full path to the directory to scan.
+
+    Returns:
+        list: A list of full paths to all .py files in the directory and its subdirectories.
+    """
+# T200:305
+# T201:31
+# T202:312
+# T203:316
+# T204:320
+# T205:32768,
+# T206:33
+# T207:335
+# T208:341
+# T209:343
+# T21:"""
+    Save an item to save_doc_file_list. If an item with the same file_name exists, update it.
+    
+    :param item: The item to save.
+    :param save_doc_file_list: The list of documents.
+    """
+# T210:35
+# T211:36
+# T212:366
+# T213:39
+# T214:43
+# T215:44
+# T216:46
+# T217:47
+# T218:48
+# T219:50
+# T22:"""
+    Saves the given content to a timestamped .txt file.
+
+    Args:
+        content (str or any): The content to save in the file. Non-string content will be converted to string.
+        directory (str, optional): The directory where the log file will be saved. Default is './logs'.
+
+    Returns:
+        str: The full path of the created log file.
+    """
+# T220:51
+# T221:52
+# T222:55
+# T223:58
+# T224:6
+# T225:61
+# T226:62
+# T227:63
+# T228:64
+# T229:65
+# T23:"""
+    Serializes and saves an object to a file.
+
+    Args:
+        obj (any): The Python object to save.
+        file_path (str): The path of the directory where the file will be saved.
+        file_name (str): The name of the file to save.
+
+    Returns:
+        str: The full path of the saved file.
+    """
+# T230:67
+# T231:68
+# T232:69
+# T233:7
+# T234:70
+# T235:71
+# T236:75
+# T237:76
+# T238:77
+# T239:79
+# T24:"""
+    Takes a list of strings and returns a formatted string
+    where each item is prefixed with its index (starting from 1).
+
+    Parameters:
+        strings (list): A list of strings.
+
+    Returns:
+        str: A formatted string where each item is prefixed with "1. ", "2. ", etc.
+    """
+# T240:83
+# T241:85
+# T242:86
+# T243:88
+# T244:9
+# T245:94
+# T246:96
+# T247:97
+# T248:= "1":
+# T249:= "__main__":
+# T25:"""
+    특정 디렉토리와 하위 디렉토리에서 소스 파일 목록을 반환
+    :param directory_path: 절대 경로의 디렉토리
+    :param extensions: 검색할 파일 확장자 목록 (예: ['.py', '.java'])
+    :param ignore_list: 제외할 하위 디렉토리 목록 (절대 경로로)
+    :return: 파일 목록 (절대 경로로 작성된 리스트)
+    """
+# T250:= 0:
+# T251:= file_name:
+# T252:= item['file_name']:
+# T253:Args
+# T254:AttributeInfo
+# T255:BM25Retriever
+# T256:BM25Retriever.from_texts(
+# T257:Build: Pipfile
+# T258:ChatOllama
+# T259:ChatOllama(base_url=base_url, model="gemma2:27b-instruct-q6_K", temperature=0, format='json')
+# T26:"""
+text2 = """
+# T260:ChatOllama(base_url=base_url, model="gemma2:27b-instruct-q6_K", temperature=0, num_predict = 32768)
+# T261:ChatOllama(base_url=base_url, model="gemma2:2b", temperature=0)
+# T262:ChatOllama(base_url=base_url, model="gemma2:2b", temperature=0, format='json')
+# T263:ChatOllama(base_url=base_url, model="llama3:latest", format='json', temperature=0)
+# T264:ChatOllama(base_url=base_url, model="llama3:latest", num_predict=32768, temperature=0)
+# T265:ChatOllama(base_url=base_url, model="nomic-embed-text:latest", temperature=0)
+# T266:ChatPromptTemplate.from_messages([system_prompt, user_prompt])
+# T267:Chroma
+# T268:Chroma.from_documents(
+# T269:Chroma.from_texts(
+# T27:""")
+
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt = ChatPromptTemplate.from_messages([system_prompt, user_prompt])
+
+    # Chain 생성
+    chain =  chat_prompt | llm | JsonOutputParser()
+
+    return chain
+
+
+def get_user_request_chain(llm):
+
+    json_str = """
+# T270:Class: GraphState
+# T271:Comment: 101_-7148666916222461988
+# T272:Comment: 103_-6768626640602298516
+# T273:Comment: 104_-6072666382968902417
+# T274:Comment: 107_-34095002666649554
+# T275:Comment: 10_-6955079275902816501
+# T276:Comment: 111_-8658504343225055641
+# T277:Comment: 112_6370761558378528515
+# T278:Comment: 115_4378892923242968436
+# T279:Comment: 11_-6955079275902816501
+# T28:""")
+
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt = ChatPromptTemplate.from_messages([system_prompt, user_prompt])
+
+    # Chain 생성
+    chain =  chat_prompt | llm | JsonOutputParser()
+
+    return chain
+
+def get_master_agent_chain(llm):
+    # 시스템 프롬프트 정의
+    system_prompt = SystemMessagePromptTemplate.from_template("""
+# T280:Comment: 11_-962820122178987607
+# T281:Comment: 120_6370761558378528515
+# T282:Comment: 122_-8658504343225055641
+# T283:Comment: 125_1065666955160666305
+# T284:Comment: 128_8146524327365426317
+# T285:Comment: 12_-6955079275902816501
+# T286:Comment: 138_-617796404803067493
+# T287:Comment: 13_7268014300811885661
+# T288:Comment: 140_5078853542621153882
+# T289:Comment: 142_-1960248163246732938
+# T29:""")
+
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt = ChatPromptTemplate.from_messages([system_prompt, user_prompt])
+
+    # Chain 생성
+    chain =  chat_prompt | llm | StrOutputParser()
+
+    return chain
+
+
+
+def get_error_fix_agent(llm):
+    # 시스템 프롬프트 정의
+    system_prompt = SystemMessagePromptTemplate.from_template("""
+# T290:Comment: 146_-617796404803067493
+# T291:Comment: 14_-7749731721091274174
+# T292:Comment: 14_5127900368888755218
+# T293:Comment: 156_6808627153996579278
+# T294:Comment: 15_-2496863914405258991
+# T295:Comment: 15_-5434498857484339338
+# T296:Comment: 15_-990930331949100134
+# T297:Comment: 167_-8658504343225055641
+# T298:Comment: 168_-3297858541162133764
+# T299:Comment: 169_-3814561647385139683
+# T3:"""
+
+
+documents = [
+        Document(page_content=text1),
+        Document(page_content=text2),
+        Document(page_content=text3),
+        Document(page_content=text4),
+        Document(page_content=text5),
+    ]
+llm_transformer = LLMGraphTransformer(llm=llm)
+graph_documents = llm_transformer.convert_to_graph_documents(documents)
+
+llm_transformer_filtered = LLMGraphTransformer(
+    llm=llm,
+    allowed_nodes=["File","Class","Function","GlobalVariable","Dependency","Metadata"],
+    allowed_relationships=["CONTAINS_CLASS", "CONTAINS_FUNCTION"
+                           , "CONTAINS_GLOBAL_VARIABLE","USES_GLOBAL_VARIABLE"
+                           ,"USES_DEPENDENCY", "HAS_METADATA"
+                           ],
+)
+graph_documents_filtered = llm_transformer_filtered.convert_to_graph_documents(
+    documents
+)
+
+graph = NetworkxEntityGraph()
+
+# Add nodes to the graph
+for node in graph_documents_filtered[0].nodes:
+    graph.add_node(node.id)
+
+# Add edges to the graph
+for edge in graph_documents_filtered[0].relationships:
+    graph._graph.add_edge(
+            edge.source.id,
+            edge.target.id,
+            relation=edge.type,
+        )
+    
+chain = GraphQAChain.from_llm(
+    llm=llm, 
+    graph=graph, 
+    verbose=True
+)
+
+question = """What is the role of index.html?"""
+# T30:""")
+
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt = ChatPromptTemplate.from_messages([system_prompt, user_prompt])
+
+    # Chain 생성
+    chain =  chat_prompt | llm | StrOutputParser()
+
+    return chain
+
+
+
+def get_redefine_feedback_agent(llm):
+    # 시스템 프롬프트 정의
+    system_prompt = SystemMessagePromptTemplate.from_template("""
+# T300:Comment: 16_-1700528872486981046
+# T301:Comment: 16_6057694404335767844
+# T302:Comment: 176_-3297858541162133764
+# T303:Comment: 176_7399543164931154144
+# T304:Comment: 179_1600917773911862459
+# T305:Comment: 17_-8658504343225055641
+# T306:Comment: 183_40555877588568174
+# T307:Comment: 185_-8597051302476962606
+# T308:Comment: 186_-3772465885905985072
+# T309:Comment: 18_-53909476519057382
+# T31:""")
+
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt = ChatPromptTemplate.from_messages([system_prompt, user_prompt])
+
+    # Chain 생성
+    chain =  chat_prompt | llm | StrOutputParser()
+
+    return chain
+
+def get_error_log_summury_agent(llm):
+    # 시스템 프롬프트 정의
+    system_prompt = SystemMessagePromptTemplate.from_template("""
+# T310:Comment: 18_-962820122178987607
+# T311:Comment: 18_6593525476563570137
+# T312:Comment: 18_8874876883096324098
+# T313:Comment: 193_1542271236300472316
+# T314:Comment: 19_-1912323100255059902
+# T315:Comment: 202_-4983042636763284821
+# T316:Comment: 208_3205410022321271263
+# T317:Comment: 20_1741426425675876171
+# T318:Comment: 211_8509887073479352704
+# T319:Comment: 214_-1095728979296092868
+# T32:""")
+
+    # 사용자 프롬프트 정의
+    user_prompt = HumanMessagePromptTemplate.from_template("""
+# T320:Comment: 214_-8658504343225055641
+# T321:Comment: 218_5179673624313633326
+# T322:Comment: 21_-8658504343225055641
+# T323:Comment: 21_7502949390268194830
+# T324:Comment: 22_-8658504343225055641
+# T325:Comment: 23_7679050798039943771
+# T326:Comment: 241_3052745393472163515
+# T327:Comment: 24_-6893054325893797282
+# T328:Comment: 24_-7373034909636002219
+# T329:Comment: 24_1571296070963287826
+# T33:""")
+    
+    system_prompt = system_prompt.format(json_str=json_str)
+
+    # 사용자 프롬프트 정의
+    user_prompt = HumanMessagePromptTemplate.from_template("""
+# T330:Comment: 25_-1705155069921008546
+# T331:Comment: 25_-2988160367905145749
+# T332:Comment: 25_-7062289014225682243
+# T333:Comment: 25_-8658504343225055641
+# T334:Comment: 263_7831660202637319324
+# T335:Comment: 265_9100264837412105248
+# T336:Comment: 269_5586709394963164268
+# T337:Comment: 277_-6939409868616287469
+# T338:Comment: 28_6390616490312543424
+# T339:Comment: 291_-3824338362311141289
+# T34:""")
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt = ChatPromptTemplate.from_messages([system_prompt, user_prompt])
+
+    # Chain 생성
+    chain =  chat_prompt | llm | StrOutputParser()
+
+    return chain
+
+
+def get_code_read_chain(llm):
+    # 시스템 프롬프트 정의
+    system_prompt = SystemMessagePromptTemplate.from_template("""
+# T340:Comment: 295_5556506333450324836
+# T341:Comment: 29_8227113283774061142
+# T342:Comment: 2_9123418324896641222
+# T343:Comment: 300_2633557541430440142
+# T344:Comment: 305_-3445886063698074187
+# T345:Comment: 312_1564615398140688440
+# T346:Comment: 316_-743071113447758678
+# T347:Comment: 31_-6563023385120563658
+# T348:Comment: 31_9173415011430548291
+# T349:Comment: 320_-3772465885905985072
+# T35:""")
+    # 사용자 프롬프트 정의
+    user_prompt = HumanMessagePromptTemplate.from_template("""
+# T350:Comment: 335_-8628009922617975204
+# T351:Comment: 33_-4189442246541878744
+# T352:Comment: 341_-4387763126997066617
+# T353:Comment: 343_1900620977160238117
+# T354:Comment: 35_-2506784989222007864
+# T355:Comment: 366_-2853706158850151502
+# T356:Comment: 36_-3501161572575444385
+# T357:Comment: 36_6390616490312543424
+# T358:Comment: 39_-8838834610815258275
+# T359:Comment: 3_-4658872746288289211
+# T36:"""Who is Marie Curie?"""
+# T360:Comment: 43_-2506784989222007864
+# T361:Comment: 44_1564615398140688440
+# T362:Comment: 44_5008740675464529156
+# T363:Comment: 46_-8658504343225055641
+# T364:Comment: 47_-7184788976216826538
+# T365:Comment: 47_8210965594982124362
+# T366:Comment: 48_-5114819092646651170
+# T367:Comment: 50_-5176946299777428097
+# T368:Comment: 51_-3354193256714717181
+# T369:Comment: 52_-4662548171812028283
+# T37:",
+        "2": "오류 스택 입력 : "
+    }
+    mode_str
+# T370:Comment: 52_5008740675464529156
+# T371:Comment: 55_-9038171822275857143
+# T372:Comment: 58_-622246837662719302
+# T373:Comment: 61_-8776346411796284811
+# T374:Comment: 62_422283602710889772
+# T375:Comment: 63_-2391433373057708979
+# T376:Comment: 63_-9038171822275857143
+# T377:Comment: 64_-53909476519057382
+# T378:Comment: 65_-1611638108707371663
+# T379:Comment: 67_-5672395184923744835
+# T38:"./docs"
+# T380:Comment: 67_-727318275365759548
+# T381:Comment: 68_-1198392881322702878
+# T382:Comment: 69_2001393190261025732
+# T383:Comment: 6_3875912010014296706
+# T384:Comment: 70_4928264017179630351
+# T385:Comment: 71_-3824338362311141289
+# T386:Comment: 75_-727318275365759548
+# T387:Comment: 76_3110654782166102992
+# T388:Comment: 77_-2018516805348962888
+# T389:Comment: 77_-8423878775138843008
+# T39:"./docs"):
+# T390:Comment: 77_5365912755865907745
+# T391:Comment: 79_-996425782677293828
+# T392:Comment: 7_6889215945193339720
+# T393:Comment: 7_83361149244924813
+# T394:Comment: 83_3151110410219429638
+# T395:Comment: 85_5365912755865907745
+# T396:Comment: 86_-3435818759258654278
+# T397:Comment: 86_5027000502373500834
+# T398:Comment: 88_-8838834610815258275
+# T399:Comment: 88_96305735665415038
+# T4:"""
+
+documents = [Document(page_content=text)]
+llm_transformer = LLMGraphTransformer(llm=llm)
+graph_documents = llm_transformer.convert_to_graph_documents(documents)
+
+llm_transformer_filtered = LLMGraphTransformer(
+    llm=llm,
+    allowed_nodes=["Person", "Country", "Organization"],
+    allowed_relationships=["NATIONALITY", "LOCATED_IN", "WORKED_AT", "SPOUSE"],
+)
+graph_documents_filtered = llm_transformer_filtered.convert_to_graph_documents(
+    documents
+)
+
+graph = NetworkxEntityGraph()
+
+# Add nodes to the graph
+for node in graph_documents_filtered[0].nodes:
+    graph.add_node(node.id)
+
+# Add edges to the graph
+for edge in graph_documents_filtered[0].relationships:
+    graph._graph.add_edge(
+            edge.source.id,
+            edge.target.id,
+            relation=edge.type,
+        )
+    
+chain = GraphQAChain.from_llm(
+    llm=llm, 
+    graph=graph, 
+    verbose=True
+)
+
+question = """Who is Marie Curie?"""
+# T40:"./logs"
+# T400:Comment: 94_5027000502373500834
+# T401:Comment: 96_6135669228599464943
+# T402:Comment: 97_-7370359295040999355
+# T403:Comment: 9_8984717130615276615
+# T404:DEFINES
+# T405:DEPENDS_ON
+# T406:Dependency: lark==*
+# T407:Document
+# T408:Documents
+# T409:END
+# T41:"A brief description of the function."
+# T410:EnsembleRetriever
+# T411:EnsembleRetriever(
+# T412:False
+# T413:File
+# T414:File: Pipfile.lock
+# T415:File: code_fix_agent.py
+# T416:File: code_listup_agent.py
+# T417:File: code_read_agent.py
+# T418:File: code_update_agent.py
+# T419:File: docs/_home_ubuntu_test_dir
+# T42:"The absolute path of the file containing the function.",
+# T420:File: docs/_home_ubuntu_test_dir2
+# T421:File: env_example
+# T422:File: error_log.txt
+# T423:File: file_util.py
+# T424:File: log_util.py
+# T425:File: logs/log.txt
+# T426:File: main.py
+# T427:File: master_agent_module.py
+# T428:File: memo/g_rag 관련.txt
+# T429:File: memo/llm의 max token 관련.txt
+# T43:"What is the source code that serves as the main program in this project?"
+# T430:File: memo/ollama가 답변을 아예 빈 답변을 뱉는문제(버전문제).txt
+# T431:File: memo/모델크기(24b,8b)가 달라도 모델마다 실행사양 다름 주의.txt
+# T432:File: memo/이 프로젝트의 파라미터 조정.txt
+# T433:File: new_code_agent.py
+# T434:File: rag_module.py
+# T435:File: str_util.py
+# T436:File: test_files/code_query_rag.py
+# T437:File: test_files/e_rag_test.py
+# T438:File: test_files/g_rag_test.py
+# T439:File: test_files/g_rag_test2.py
+# T44:"chroma_self_query_store",
+# T440:File: test_files/read_test.py
+# T441:File: translator_agent_module.py
+# T442:Filename
+# T443:Function: analyze_user_requests
+# T444:Function: categorize_files
+# T445:Function: check_master_plan
+# T446:Function: code_listup
+# T447:Function: create_docs
+# T448:Function: create_new_code
+# T449:Function: create_retrieval
+# T45:"filename",
+# T450:Function: create_retriever
+# T451:Function: extract_text_between_backticks
+# T452:Function: fix_code
+# T453:Function: format_string_list
+# T454:Function: get_all_py_files
+# T455:Function: get_all_source_files
+# T456:Function: get_code_compress_chain
+# T457:Function: get_code_list_agent
+# T458:Function: get_code_read_chain
+# T459:Function: get_err_log_detail_chain
+# T46:"password"`, `name="password"`
+# T460:Function: get_error_fix_agent
+# T461:Function: get_error_log_summury_agent
+# T462:Function: get_fix_code_agent_chain
+# T463:Function: get_item_by_file_name
+# T464:Function: get_master_agent_chain
+# T465:Function: get_new_code_agent_chain
+# T466:Function: get_redefine_feedback_agent
+# T467:Function: get_translator_agent_chain
+# T468:Function: get_update_code_agent_chain
+# T469:Function: get_user_request_chain
+# T47:"snowflake-arctic-embed2:latest"
+# T470:Function: group_py_files_by_directory
+# T471:Function: input_master
+# T472:Function: is_pass_source
+# T473:Function: load_object
+# T474:Function: log
+# T475:Function: mode_error_fix
+# T476:Function: mode_request
+# T477:Function: print_state
+# T478:Function: read_file
+# T479:Function: read_file_to_string
+# T48:"string",
+# T480:Function: remove_newlines
+# T481:Function: replace_slashes
+# T482:Function: run_agent
+# T483:Function: save_item
+# T484:Function: save_object
+# T485:Function: save_to_log_file
+# T486:Function: update_code
+# T487:Function: write_source_file
+# T488:GraphQAChain
+# T489:GraphState
+# T49:# -----> GRAG에 임베딩 모델은 쓰면안됨. 챗기능 지원 필요 : snowflake-arctic-embed2:latest, nomic-embed-text:latest
+# T490:HAS_COMMENT
+# T491:HAS_VARIABLE
+# T492:HumanMessagePromptTemplate.from_template("""
+# T493:IMPORTS
+# T494:INTEGRATES_WITH
+# T495:Import: (
+# T496:Import: AttributeInfo
+# T497:Import: BM25Retriever
+# T498:Import: ChatOllama
+# T499:Import: Chroma
+# T5:"""
+
+text3 = """
+# T50:# 1 = Request , 2 = Error Debug
+# T500:Import: Document
+# T501:Import: END
+# T502:Import: EnsembleRetriever
+# T503:Import: GraphQAChain
+# T504:Import: JsonOutputParser
+# T505:Import: LLMGraphTransformer
+# T506:Import: List
+# T507:Import: NetworkxEntityGraph
+# T508:Import: OllamaEmbeddings
+# T509:Import: START
+# T51:# 1. 마스터 에이전트에 사용자 요구사항을 최우선시할것, 애매한 소스코드를 작성하지 말고 구체적으로 실제 있는 소스코드를 참고하여 플랜을 작성하도록 강요할것
+# T510:Import: SelfQueryRetriever
+# T511:Import: StateGraph
+# T512:Import: StrOutputParser
+# T513:Import: TypedDict
+# T514:Import: code_fix_agent
+# T515:Import: code_listup_agent
+# T516:Import: code_query_rag
+# T517:Import: code_read_agent
+# T518:Import: code_update_agent
+# T519:Import: collections
+# T52:# 2. 사용자에게 피드백 요청 전에 자체적으로 사용자 요구사항과 플랜을 비교하여 자체 피드백 or pass 구조를 1번 거치자.
+# T520:Import: datetime
+# T521:Import: defaultdict
+# T522:Import: dotenv
+# T523:Import: file_util
+# T524:Import: langchain.chains
+# T525:Import: langchain.chains.query_constructor.schema
+# T526:Import: langchain.prompts
+# T527:Import: langchain.retrievers
+# T528:Import: langchain.retrievers.self_query.base
+# T529:Import: langchain_chroma
+# T53:# Append message to file (creates file if it doesn't exist)
+# T530:Import: langchain_community.chat_models
+# T531:Import: langchain_community.embeddings
+# T532:Import: langchain_community.graphs.networkx_graph
+# T533:Import: langchain_community.retrievers
+# T534:Import: langchain_community.vectorstores
+# T535:Import: langchain_core.documents
+# T536:Import: langchain_core.output_parsers
+# T537:Import: langchain_experimental.graph_transformers
+# T538:Import: langgraph.graph
+# T539:Import: load_dotenv
+# T54:# BM25 리트리버 metadatas=[{"source": 1}] * len(docs_list)
+# T540:Import: log_util
+# T541:Import: master_agent_module
+# T542:Import: networkx as nx
+# T543:Import: new_code_agent
+# T544:Import: os
+# T545:Import: pickle
+# T546:Import: rag_module
+# T547:Import: str_util
+# T548:Import: translator_agent_module
+# T549:Import: typing_extensions
+# T55:# Categorize files
+# T550:Integration: unnamed_integration
+# T551:JsonOutputParser
+# T552:LLMGraphTransformer
+# T553:LLMGraphTransformer(
+# T554:LLMGraphTransformer(llm=llm)
+# T555:LOG
+# T556:List
+# T557:NetworkxEntityGraph
+# T558:NetworkxEntityGraph()
+# T559:None
+# T56:# Check if the file exists
+# T560:None
+	+ Purpose: To allow the user to enter their username.
+	+ Key Behaviors: The value entered in this field will be used to authenticate the user.
+* **Password**: A password input field for entering a password.
+	+ Parameters: `id
+# T561:None) and (need_new_create_doc == True):
+# T562:None, ignore_list=None):
+# T563:NullPointerException at lines 42, 48","FileB.py: IndexOutOfBoundsException at line 15", "FileC.py : ..."]
+    }
+    """
+    
+    # 시스템 프롬프트 정의
+    system_prompt
+# T564:OllamaEmbeddings
+# T565:OllamaEmbeddings(base_url=base_url, model="nomic-embed-text:latest")
+# T566:OllamaEmbeddings(base_url=base_url, model=embedding_model)
+# T567:OllamaEmbeddings(model="snowflake-arctic-embed2:latest",)
+# T568:Pipfile
+# T569:Purpose
+# T57:# Check if the file_path is a directory
+# T570:REQUIREMENT
+# T571:Render the 'mypage.html' template for a logged-in user.
+* Key Behaviors:
+	+ Checks if the session contains a username, indicating a logged-in user.
+	+ Redirects to the login page if not logged in.
+
+### Function: __main__
+
+* Function Name: `__main__`
+* Parameters: None
+* Return Type: None
+* Purpose: Run the Flask app on port 5000 (debug mode).
+* Key Behaviors:
+	+ Calls `app.run(debug
+# T572:Request
+# T573:SOURCE_CODE
+# T574:START
+# T575:SelfQueryRetriever
+# T576:SelfQueryRetriever.from_llm(
+# T577:StateGraph
+# T578:StateGraph(GraphState)
+# T579:Steps
+# T58:# Combine directory with comma-separated file names
+# T580:StrOutputParser
+# T581:SystemMessagePromptTemplate.from_template("""
+# T582:TODO
+# T583:The item to save.
+    :param save_doc_file_list: The list of documents.
+    """
+    for i, existing_item in enumerate(save_doc_file_list):
+        if existing_item['file_name']
+# T584:The name of the file to search for.
+    :param save_doc_file_list: The list of documents.
+    :return: The item with the matching file_name, or None if not found.
+    """
+    for item in save_doc_file_list:
+        if item['file_name']
+# T585:True
+# T586:True)
+# T587:True, port=5000)` to start the web server.Here is the completed code documentation:
+# T588:Type
+# T589:TypedDict
+# T59:# Construct the full path
+# T590:UTF-8
+# T591:Variable: 0
+# T592:Variable: 1
+# T593:Variable: 2
+# T594:Variable: Args
+# T595:Variable: Documents
+# T596:Variable: File
+# T597:Variable: Filename
+# T598:Variable: LOG
+# T599:Variable: None
+# T6:"""
+
+text4 = """
+# T60:# Construct the full path for the file
+# T600:Variable: Purpose
+# T601:Variable: REQUIREMENT
+# T602:Variable: Request
+# T603:Variable: Steps
+# T604:Variable: Type
+# T605:Variable: _1
+# T606:Variable: __
+# T607:Variable: __name__
+# T608:Variable: allowed_nodes
+# T609:Variable: allowed_relationships
+# T61:# Convert file_list to a set for faster lookup
+# T610:Variable: base_url
+# T611:Variable: bm25_result
+# T612:Variable: bm25_retriever
+# T613:Variable: bot
+# T614:Variable: carefully
+# T615:Variable: chain
+# T616:Variable: chroma_retriever
+# T617:Variable: chroma_vectorstore
+# T618:Variable: clarity
+# T619:Variable: code_compress_agent
+# T62:# Create a timestamped filename
+# T620:Variable: code_fix_agent
+# T621:Variable: code_json_llm
+# T622:Variable: code_list
+# T623:Variable: code_listup_agent
+# T624:Variable: code_read_agent
+# T625:Variable: code_read_llm
+# T626:Variable: code_update_agent
+# T627:Variable: compare_list
+# T628:Variable: criteria
+# T629:Variable: description
+# T63:# Create compact string representation
+# T630:Variable: directory_path
+# T631:Variable: doc_list_1
+# T632:Variable: docs
+# T633:Variable: docs_file_name
+# T634:Variable: docs_list
+# T635:Variable: document_content_description
+# T636:Variable: documents
+# T637:Variable: else
+# T638:Variable: embed2
+# T639:Variable: embedding
+# T64:# Create directories if they don't exist
+# T640:Variable: encoding
+# T641:Variable: ensemble_retriever
+# T642:Variable: err_log_str
+# T643:Variable: error_file_list
+# T644:Variable: error_log_agent
+# T645:Variable: faiss_results
+# T646:Variable: faiss_retriever
+# T647:Variable: faiss_vectorstore
+# T648:Variable: file
+# T649:Variable: file_list
+# T65:# Create directory if it doesn't exist
+# T650:Variable: file_name
+# T651:Variable: file_path
+# T652:Variable: file_str
+# T653:Variable: files
+# T654:Variable: gemma2
+# T655:Variable: graph
+# T656:Variable: graph_documents
+# T657:Variable: graph_documents_filtered
+# T658:Variable: high_level_model
+# T659:Variable: high_level_model_json
+# T66:# Define LLM
+# T660:Variable: https
+# T661:Variable: human_feedback
+# T662:Variable: ignore_list
+# T663:Variable: in
+# T664:Variable: info
+# T665:Variable: item
+# T666:Variable: json_docs_list
+# T667:Variable: json_str
+# T668:Variable: k
+# T669:Variable: llm
+# T67:# Determine file mode based on append flag
+# T670:Variable: llm_document
+# T671:Variable: llm_transformer
+# T672:Variable: llm_transformer_filtered
+# T673:Variable: log_file
+# T674:Variable: log_message
+# T675:Variable: log_surmmury
+# T676:Variable: low_level_model
+# T677:Variable: low_level_model_json
+# T678:Variable: master_agent
+# T679:Variable: master_error_fix_agent
+# T68:# Ensure the directory exists
+# T680:Variable: master_replan_agent
+# T681:Variable: metadata
+# T682:Variable: metadatas
+# T683:Variable: mode
+# T684:Variable: name
+# T685:Variable: need_new_create_doc
+# T686:Variable: new_code
+# T687:Variable: new_code_agent
+# T688:Variable: new_doc
+# T689:Variable: new_file
+# T69:# Execution Function
+# T690:Variable: new_page
+# T691:Variable: new_rag_doc_str
+# T692:Variable: nodes
+# T693:Variable: num_predict
+# T694:Variable: old_doc
+# T695:Variable: old_doc_list
+# T696:Variable: ollama_embeddings
+# T697:Variable: order
+# T698:Variable: order_detail
+# T699:Variable: order_detail_list
+# T7:"""
+
+text5 = """
+# T70:# Extract directory path from the full file path
+# T700:Variable: order_str
+# T701:Variable: output
+# T702:Variable: override
+# T703:Variable: page_content
+# T704:Variable: persist_directory
+# T705:Variable: plan
+# T706:Variable: project_doc
+# T707:Variable: project_path
+# T708:Variable: project_root
+# T709:Variable: py
+# T71:# Extract text between the first and second ``` occurrences
+# T710:Variable: py_file_paths
+# T711:Variable: question
+# T712:Variable: rag_doc_str
+# T713:Variable: requirement
+# T714:Variable: result
+# T715:Variable: retriever
+# T716:Variable: retrievers
+# T717:Variable: retriver
+# T718:Variable: save_doc_file_list
+# T719:Variable: save_to_file
+# T72:# Extract text between the first and second ``` occurrences
+        result
+# T720:Variable: sorce_list
+# T721:Variable: source_file
+# T722:Variable: source_files
+# T723:Variable: strings
+# T724:Variable: switch_mode
+# T725:Variable: system_prompt
+# T726:Variable: test_q
+# T727:Variable: test_str
+# T728:Variable: text
+# T729:Variable: text1
+# T73:# Get source files
+# T730:Variable: text2
+# T731:Variable: timestamp
+# T732:Variable: translator_agent
+# T733:Variable: try
+# T734:Variable: type
+# T735:Variable: update_file
+# T736:Variable: user_input
+# T737:Variable: user_prompt
+# T738:Variable: user_request_agent
+# T739:Variable: user_request_list
+# T74:# Group files by directory
+# T740:Variable: vectorestore
+# T741:Variable: vectorstore
+# T742:Variable: verbose
+# T743:Variable: workflow
+# T744:Variable: 길이
+# T745:Variable: 반환
+# T746:Variable: 사용
+# T747:Variable: 입력
+# T748:[
+# T749:["NATIONALITY", "LOCATED_IN", "WORKED_AT", "SPOUSE"],
+# T75:# Initialize LLM
+# T750:["Person", "Country", "Organization"],
+# T751:[]
+# T752:[bm25_retriever, chroma_retriever], weights=[0.5, 0.5]
+# T753:[{"source": 2}] * len(docs_list)
+# T754:_1
+# T755:__
+# T756:__name__
+# T757:```
+        {doc1}
+        ```
+        
+        Document 2: 
+        ```
+        {doc2}
+        ```
+        
+    """)
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt
+# T758:```
+        {documents}
+        ```
+    """)
+
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt
+# T759:```
+        {file_name}
+        ```
+
+        Client's Requirements: 
+        ```
+        {order}
+        ```
+
+        Development Team's Plan: 
+        ```
+        {plan}
+        ```
+    """)
+
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt
+# T76:# Load environment variables
+# T760:```
+        {file_name}
+        ```
+        
+        Source code:
+        ```
+        {file_text}
+        ```
+        
+        Document Form
+        ```
+
+        FILE METADATA
+        Filename: absolute_path/Filename
+
+
+        DEPENDENCIES
+        External Files: List all imported files/modules
+        External Classes: List all external class dependencies
+        Global Variables: Document all global-scope variables with types and purposes
+
+
+        CODE STRUCTURE
+        For each class:
+
+        Class Name:
+        Primary Purpose: (1-2 sentences)
+        Responsibilities: (bullet points)
+
+        For each function/method:
+
+        Function Name:
+        Parameters: (name, type, purpose)
+        Return Type:
+        Purpose: (1-2 sentences)
+        Key Behaviors:
+        ```
+    """)
+
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt
+# T761:```
+        {order}
+        ```
+
+        Project root directory to work in: 
+        ```
+        {project_root}
+        ```
+
+        Project Documentation: 
+        ```
+        {project_doc}
+        ```
+    """)
+
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt
+# T762:```
+        {plan}
+        ```
+
+        project root directory: 
+        ```
+        {project_root}
+        ```
+    """)
+
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt
+# T763:```
+        {project_root}
+        ```
+        Error Log:
+        ```
+        {err_log}
+        ```
+    """)
+
+    # ChatPromptTemplate을 사용해 시스템과 사용자 프롬프트 결합
+    chat_prompt
+# T764:allowed_nodes
+# T765:allowed_relationships
+# T766:analyze_user_requests
+# T767:api_integration
+# T768:append
+# T769:ascii
+# T77:# Load the object using pickle
+# T770:associated_element
+# T771:base_url
+# T772:binary
+# T773:bm25_result
+# T774:bm25_retriever
+# T775:bm25_retriever.invoke(question)
+# T776:bot
+# T777:bot.invoke({"order": order,"source_file": file_list,"project_root": project_root})
+# T778:build_script
+# T779:build_tool
+# T78:# Load the object using pickle
+        with open(full_path, 'rb') as file:
+            return pickle.load(file)
+    except (pickle.UnpicklingError, IOError, EOFError) as e:
+        print(f"Error reading the file '{full_path}': {e}")
+        return None
+
+
+def extract_text_between_backticks(input_string):
+    """
+    Extracts text between the first and second occurrences of ``` in the input string.
+    If there are fewer than two ``` sequences, removes all ``` from the string.
+    Additionally, removes everything before the first newline character (inclusive).
+
+    Args:
+        input_string (str): The input string to process.
+
+    Returns:
+        str: Extracted text after processing.
+    """
+    # Split by ``` and check for two or more occurrences
+    split_parts
+# T780:carefully
+# T781:categorize_files
+# T782:chain
+# T783:chat_prompt | llm | StrOutputParser()
+# T784:check_master_plan
+# T785:chroma_retriever
+# T786:chroma_vectorstore
+# T787:chroma_vectorstore.as_retriever(search_kwargs={"k": 1})
+# T788:clarity
+# T789:class
+# T79:# Prepare test state
+# T790:code_compress_agent
+# T791:code_compress_agent.invoke({"doc1": rag_doc_str, "doc2": new_rag_doc_str})
+# T792:code_fix_agent
+# T793:code_fix_agent.get_fix_code_agent_chain(high_level_model)
+# T794:code_fix_agent.py
+# T795:code_json_llm
+# T796:code_list
+# T797:code_listup
+# T798:code_listup_agent
+# T799:code_listup_agent.get_code_list_agent(high_level_model_json)
+# T8:"""
+    
+    # 시스템 프롬프트 정의
+    system_prompt = SystemMessagePromptTemplate.from_template("""
+# T80:# Print result
+# T800:code_listup_agent.invoke({"plan": plan, "project_root": project_root})
+# T801:code_listup_agent.py
+# T802:code_query_rag
+# T803:code_query_rag.create_docs(new_doc,ollama_embeddings)
+# T804:code_query_rag.create_retrieval(vectorestore,code_read_llm)
+# T805:code_read_agent
+# T806:code_read_agent.get_code_compress_chain(high_level_model)
+# T807:code_read_agent.get_code_read_chain(high_level_model)
+# T808:code_read_agent.invoke({"file_name": file_path, "file_text": file_str})
+# T809:code_read_agent.py
+# T81:# Read and return the content of the file
+# T810:code_read_llm
+# T811:code_update_agent
+# T812:code_update_agent.get_update_code_agent_chain(high_level_model)
+# T813:code_update_agent.invoke({"file_name": file, "order": order_detail, "plan": plan,"file_text": file_text})
+# T814:code_update_agent.py
+# T815:collections
+# T816:comment
+# T817:comment_type
+# T818:compare_list
+# T819:content
+# T82:# Remove all ``` if there are fewer than two occurrences
+# T820:create_docs
+# T821:create_new_code
+# T822:create_retrieval
+# T823:create_retriever
+# T824:criteria
+# T825:datetime
+# T826:datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+# T827:decorators
+# T828:default
+# T829:defaultdict
+# T83:# Remove all ``` if there are fewer than two occurrences
+        result
+# T830:dependency
+# T831:description
+# T832:directory
+# T833:directory, file_name
+# T834:directory_path
+# T835:doc.page_content
+# T836:doc_list_1
+# T837:docs
+# T838:docs_file_name
+# T839:docs_list
+# T84:# Remove text before and including the first newline character
+# T840:document_content_description
+# T841:documents
+# T842:dotenv
+# T843:edge.type,
+# T844:else
+# T845:embed2
+# T846:embedding
+# T847:embedding_model
+# T848:encoding
+# T849:ensemble_retriever
+# T85:# Run read_file function
+# T850:ensemble_retriever.invoke(question)
+# T851:err_log_str
+# T852:error_file_list
+# T853:error_log_agent
+# T854:error_log_agent.invoke({"err_log": order})
+# T855:example_code
+# T856:extensions
+# T857:extract_text_between_backticks
+# T858:f"[{timestamp}] {str(msg)}"
+# T859:faiss_results
+# T86:# Save the object using pickle
+# T860:faiss_retriever
+# T861:faiss_retriever.invoke(question)
+# T862:faiss_vectorstore
+# T863:faiss_vectorstore.as_retriever(search_kwargs={"k": 2})
+# T864:file
+# T865:fileType
+# T866:file_list
+# T867:file_name
+# T868:file_path
+# T869:file_str
+# T87:# Split by ``` and check for two or more occurrences
+# T870:file_util
+# T871:file_util.get_item_by_file_name(file_path, old_doc_list)
+# T872:file_util.load_object(docs_file_name)
+# T873:file_util.py
+# T874:files
+# T875:fix_code
+# T876:format_string_list
+# T877:function
+# T878:gemma2
+# T879:get_all_py_files
+# T88:# State Definition
+# T880:get_all_source_files
+# T881:get_code_compress_chain
+# T882:get_code_list_agent
+# T883:get_code_read_chain
+# T884:get_err_log_detail_chain
+# T885:get_error_fix_agent
+# T886:get_error_log_summury_agent
+# T887:get_fix_code_agent_chain
+# T888:get_item_by_file_name
+# T889:get_master_agent_chain
+# T89:# Test
+# T890:get_new_code_agent_chain
+# T891:get_redefine_feedback_agent
+# T892:get_translator_agent_chain
+# T893:get_update_code_agent_chain
+# T894:get_user_request_chain
+# T895:graph
+# T896:graph.add_node(node.id)
+
+# Add edges to the graph
+for edge in graph_documents_filtered[0].relationships:
+    graph._graph.add_edge(
+            edge.source.id,
+            edge.target.id,
+            relation
+# T897:graph_documents
+# T898:graph_documents_filtered
+# T899:group_py_files_by_directory
+# T9:"""
+    Categorizes files into 'new_file' and 'update_file' based on their presence in the original file list.
+
+    Args:
+        file_list (list): List of existing files.
+        compare_list (list): List of files to compare against.
+
+    Returns:
+        dict: A dictionary with keys 'new_file' and 'update_file'.
+    """
+# T90:# Test parameters
+# T900:high_level_model
+# T901:high_level_model_json
+# T902:https
+# T903:human_feedback
+# T904:id
+# T905:if file in existing_files:
+            result['update_file'].append(file)
+        else:
+            result['new_file'].append(file)
+    
+    return result
+
+def is_pass_source(input_string, max_length
+# T906:if file.endswith('.py'):
+                py_files.append(os.path.join(root, file))
+    return py_files
+
+def get_all_source_files(directory_path, extensions
+# T907:ignore_list
+# T908:import
+# T909:in
+# T91:# Workflow Configuration
+# T910:info
+# T911:input("모드 입력(1: 요청, 2: 오류디버깅) : ").strip()
+# T912:input("문서를 갱신하시겠습니까? (y/n) : ").strip()
+# T913:input("피드백 입력(없을시 pass 입력) : ").strip()
+# T914:input(mode_str).strip()
+# T915:input_master
+# T916:input_string
+# T917:input_string.replace('```', '')
+# T918:input_string.split('```')
+# T919:is_pass_source
+# T92:# Write content to the file
+# T920:item
+# T921:json_doc['description'],
+# T922:json_docs_list
+# T923:json_str
+# T924:k
+# T925:langchain.chains
+# T926:langchain.chains.query_constructor.schema
+# T927:langchain.prompts
+# T928:langchain.retrievers
+# T929:langchain.retrievers.self_query.base
+# T93:# ensemble 리트리버 (앙상블 리트리버)
+# T930:langchain_chroma
+# T931:langchain_community.chat_models
+# T932:langchain_community.embeddings
+# T933:langchain_community.graphs.networkx_graph
+# T934:langchain_community.retrievers
+# T935:langchain_community.vectorstores
+# T936:langchain_core.documents
+# T937:langchain_core.output_parsers
+# T938:langchain_experimental.graph_transformers
+# T939:langgraph.graph
+# T94:# gemma2:27b-instruct-q6_K,
+# T940:lark
+# T941:latest
+embedding_model
+# T942:latest, nomic-embed-text:latest 
+embedding
+# T943:line_number
+# T944:llm
+# T945:llm,
+# T946:llm_document
+# T947:llm_transformer
+# T948:llm_transformer.convert_to_graph_documents(documents)
+# T949:llm_transformer_filtered
+# T95:# gemma2:27b-instruct-q6_K, llama3:latest
+# T950:llm_transformer_filtered.convert_to_graph_documents(
+# T951:load_dotenv
+# T952:load_object
+# T953:log
+# T954:log("이전에 작성된 프로젝트 문서가 있습니다.")
+        user_input
+# T955:log_file
+# T956:log_message
+# T957:log_surmmury
+# T958:log_util
+# T959:log_util.py
+# T96:# https://medium.com/data-science-in-your-pocket/graphrag-using-langchain-31b1ef8328b9
+# T960:low_level_model
+# T961:low_level_model_json
+# T962:main.py
+# T963:master_agent
+# T964:master_agent_module
+# T965:master_agent_module.get_err_log_detail_chain(low_level_model_json)
+# T966:master_agent_module.get_error_fix_agent(high_level_model)
+# T967:master_agent_module.get_master_agent_chain(high_level_model)
+# T968:master_agent_module.get_redefine_feedback_agent(high_level_model)
+# T969:master_agent_module.get_user_request_chain(low_level_model_json)
+# T97:# ignore_list에 포함된 디렉토리를 탐색 목록에서 제외
+# T970:master_agent_module.py
+# T971:master_error_fix_agent
+# T972:master_replan_agent
+# T973:max_length
+# T974:metadata
+# T975:metadatas
+# T976:mode
+# T977:mode_error_fix
+# T978:mode_request
+# T979:msg
+# T98:# num_predict = 32768,
+# T980:name
+# T981:need_new_create_doc
+# T982:networkx as nx
+# T983:new_code
+# T984:new_code_agent
+# T985:new_code_agent.get_new_code_agent_chain(high_level_model)
+# T986:new_code_agent.py
+# T987:new_doc
+# T988:new_file
+# T989:new_page
+# T99:# ollama_embeddings = OllamaEmbeddings(model="snowflake-arctic-embed2:latest",)
+# T990:new_rag_doc_str
+# T991:nodes
+# T992:num_predict
+# T993:obj
+# T994:obj (any): The Python object to save.
+        file_path (str): The path of the directory where the file will be saved.
+        file_name (str): The name of the file to save.
+
+    Returns:
+        str: The full path of the saved file.
+    """
+    # Ensure the directory exists
+    if not os.path.exists(file_path):
+        os.makedirs(file_path)
+
+    # Construct the full path for the file
+    full_path
+# T995:old_doc
+# T996:old_doc_list
+# T997:ollama_embeddings
+# T998:order
+# T999:order_detail
+N|T433|T1095=T864;T1017=T986;T848=T590;T865=T573
+N|T536|T1095=T908;T980=T937
+N|T512|T1095=T908;T980=T580
+N|T495|T1095=T908;T980=T129
+N|T526|T1095=T908;T980=T927
+N|T465|T1095=T877;T980=T890;T1046=T559;T1016=[{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T725|T1095=T1109;T980=T1075;T1108=T581;T1096=T559
+N|T737|T1095=T1109;T980=T1103;T1108=T492;T1096=T559
+N|T596|T1095=T1109;T980=T413;T1108=T266;T1096=T759
+N|T615|T1095=T1109;T980=T782;T1108=T783;T1096=T559
+N|T285|T1095=T816;T817=T135;T819=T105;T943=T150;T770=T559;T1077=[]
+N|T333|T1095=T816;T817=T176;T819=T32;T943=T188;T770=T559;T1077=[]
+N|T435|T1095=T864;T1017=T1069;T848=T590;T865=T573
+N|T480|T1095=T877;T980=T1037;T1046=T559;T1016=[{T980:T916,T1095:T559,T828:T559}];T827=[]
+N|T481|T1095=T877;T980=T1038;T1046=T559;T1016=[{T980:T916,T1095:T559,T828:T559}];T827=[]
+N|T453|T1095=T877;T980=T876;T1046=T559;T1016=[{T980:T1072,T1095:T559,T828:T559}];T827=[]
+N|T359|T1095=T816;T817=T176;T819=T17;T943=T198;T770=T1037;T1077=[]
+N|T300|T1095=T816;T817=T176;T819=T18;T943=T163;T770=T1038;T1077=[]
+N|T341|T1095=T816;T817=T176;T819=T24;T943=T195;T770=T876;T1077=[]
+N|T434|T1095=T864;T1017=T1034;T848=T590;T865=T573
+N|T497|T1095=T908;T980=T255
+N|T534|T1095=T908;T980=T935
+N|T533|T1095=T908;T980=T934
+N|T522|T1095=T908;T980=T842
+N|T527|T1095=T908;T980=T928
+N|T539|T1095=T908;T980=T951
+N|T499|T1095=T908;T980=T267
+N|T502|T1095=T908;T980=T410
+N|T450|T1095=T877;T980=T823;T1046=T559;T1016=[{T980:T839,T1095:T559,T828:T559},{T980:T847,T1095:T559,T828:T559}];T827=[]
+N|T746|T1095=T1109;T980=T1135;T1108=T850;T1096=T837
+N|T682|T1095=T1109;T980=T975;T1108=T753;T1096=T559
+N|T617|T1095=T1109;T980=T786;T1108=T269;T1096=T559
+N|T616|T1095=T1109;T980=T785;T1108=T787;T1096=T559
+N|T612|T1095=T1109;T980=T774;T1108=T256;T1096=T559
+N|T668|T1095=T1109;T980=T924;T1108=T135;T1096=T559
+N|T641|T1095=T1109;T980=T849;T1108=T411;T1096=T559
+N|T716|T1095=T1109;T980=T1044;T1108=T752;T1096=T559
+N|T393|T1095=T816;T817=T135;T819=T104;T943=T233;T770=T559;T1077=[]
+N|T403|T1095=T816;T817=T135;T819=T102;T943=T244;T770=T559;T1077=[]
+N|T292|T1095=T816;T817=T135;T819=T54;T943=T157;T770=T559;T1077=[]
+N|T314|T1095=T816;T817=T135;T819=T93;T943=T174;T770=T559;T1077=[]
+N|T414|T1095=T1011;T848=T769;T865=T131;T1027=T1011
+N|T415|T1095=T864;T1017=T794;T848=T590;T865=T573
+N|T462|T1095=T877;T980=T887;T1046=T559;T1016=[{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T275|T1095=T816;T817=T135;T819=T105;T943=T140;T770=T559;T1077=[]
+N|T322|T1095=T816;T817=T176;T819=T32;T943=T180;T770=T559;T1077=[]
+N|T417|T1095=T864;T1017=T809;T848=T590;T865=T573
+N|T504|T1095=T908;T980=T551
+N|T456|T1095=T877;T980=T881;T1046=T559;T1016=[{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T458|T1095=T877;T980=T883;T1046=T559;T1016=[{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T461|T1095=T877;T980=T886;T1046=T559;T1016=[{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T618|T1095=T1109;T980=T788;T1108=T492;T1096=T138
+N|T592|T1095=T1109;T980=T135;T1108=T266;T1096=T757
+N|T597|T1095=T1109;T980=T442;T1108=T266;T1096=T760
+N|T614|T1095=T1109;T980=T780;T1108=T492;T1096=T119
+N|T663|T1095=T1109;T980=T909;T1108=T266;T1096=T763
+N|T279|T1095=T816;T817=T135;T819=T105;T943=T146;T770=T559;T1077=[]
+N|T311|T1095=T816;T817=T176;T819=T35;T943=T170;T770=T559;T1077=[]
+N|T348|T1095=T816;T817=T176;T819=T34;T943=T201;T770=T559;T1077=[]
+N|T363|T1095=T816;T817=T176;T819=T32;T943=T216;T770=T559;T1077=[]
+N|T399|T1095=T816;T817=T176;T819=T31;T943=T243;T770=T559;T1077=[]
+N|T272|T1095=T816;T817=T135;T819=T118;T943=T143;T770=T559;T1077=[]
+N|T276|T1095=T816;T817=T176;T819=T32;T943=T147;T770=T559;T1077=[]
+N|T441|T1095=T864;T1017=T1093;T848=T590;T865=T573
+N|T467|T1095=T877;T980=T892;T1046=T559;T1016=[{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T595|T1095=T1109;T980=T408;T1108=T266;T1096=T758
+N|T305|T1095=T816;T817=T176;T819=T32;T943=T167;T770=T559;T1077=[]
+N|T416|T1095=T864;T1017=T801;T848=T590;T865=T573
+N|T457|T1095=T877;T980=T882;T1046=T559;T1016=[{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T705|T1095=T1109;T980=T1022;T1108=T266;T1096=T762
+N|T421|T1095=T1011;T848=T769;T865=T1;T1027=T855
+N|T427|T1095=T864;T1017=T970;T848=T590;T865=T573
+N|T459|T1095=T877;T980=T884;T1046=T559;T1016=[{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T469|T1095=T877;T980=T894;T1046=T559;T1016=[{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T464|T1095=T877;T980=T889;T1046=T559;T1016=[{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T460|T1095=T877;T980=T885;T1046=T559;T1016=[{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T466|T1095=T877;T980=T891;T1046=T559;T1016=[{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T667|T1095=T1109;T980=T923;T1108=T2;T1096=T559
+N|T709|T1095=T1109;T980=T1028;T1108=T581;T1096=T563
+N|T723|T1095=T1109;T980=T1072;T1108=T1076;T1096=T136
+N|T598|T1095=T1109;T980=T555;T1108=T266;T1096=T1122
+N|T603|T1095=T1109;T980=T579;T1108=T1076;T1096=T137
+N|T601|T1095=T1109;T980=T570;T1108=T266;T1096=T1132
+N|T628|T1095=T1109;T980=T824;T1108=T492;T1096=T139
+N|T602|T1095=T1109;T980=T572;T1108=T266;T1096=T761
+N|T309|T1095=T816;T817=T176;T819=T8;T943=T170;T770=T559;T1077=[]
+N|T358|T1095=T816;T817=T176;T819=T33;T943=T213;T770=T559;T1077=[]
+N|T365|T1095=T816;T817=T176;T819=T27;T943=T217;T770=T559;T1077=[]
+N|T377|T1095=T816;T817=T176;T819=T8;T943=T228;T770=T559;T1077=[]
+N|T384|T1095=T816;T817=T135;T819=T109;T943=T234;T770=T559;T1077=[]
+N|T389|T1095=T816;T817=T135;T819=T117;T943=T238;T770=T559;T1077=[]
+N|T394|T1095=T816;T817=T135;T819=T116;T943=T240;T770=T559;T1077=[]
+N|T398|T1095=T816;T817=T176;T819=T33;T943=T243;T770=T559;T1077=[]
+N|T401|T1095=T816;T817=T176;T819=T28;T943=T246;T770=T559;T1077=[]
+N|T282|T1095=T816;T817=T176;T819=T32;T943=T152;T770=T559;T1077=[]
+N|T288|T1095=T816;T817=T176;T819=T29;T943=T158;T770=T559;T1077=[]
+N|T297|T1095=T816;T817=T176;T819=T32;T943=T164;T770=T559;T1077=[]
+N|T307|T1095=T816;T817=T176;T819=T30;T943=T172;T770=T559;T1077=[]
+N|T320|T1095=T816;T817=T176;T819=T32;T943=T182;T770=T559;T1077=[]
+N|T257|T1095=T778;T1017=T568;T779=T1021
+N|T406|T1095=T830;T980=T940;T1113=T130
+N|T423|T1095=T864;T1017=T873;T848=T590;T865=T573
+N|T520|T1095=T908;T980=T825
+N|T521|T1095=T908;T980=T829
+N|T544|T1095=T908;T980=T1002
+N|T545|T1095=T908;T980=T1019
+N|T519|T1095=T908;T980=T815
+N|T463|T1095=T877;T980=T888;T1046=T559;T1016=[{T980:T867,T1095:T559,T828:T559},{T980:T1048,T1095:T559,T828:T559}];T827=[]
+N|T483|T1095=T877;T980=T1049;T1046=T559;T1016=[{T980:T920,T1095:T559,T828:T559},{T980:T1048,T1095:T559,T828:T559}];T827=[]
+N|T484|T1095=T877;T980=T1050;T1046=T559;T1016=[{T980:T993,T1095:T559,T828:T559},{T980:T867,T1095:T559,T828:T559},{T980:T868,T1095:T559,T828:T38}];T827=[]
+N|T473|T1095=T877;T980=T952;T1046=T559;T1016=[{T980:T867,T1095:T559,T828:T559},{T980:T868,T1095:T559,T828:T38}];T827=[]
+N|T451|T1095=T877;T980=T857;T1046=T559;T1016=[{T980:T916,T1095:T559,T828:T559}];T827=[]
+N|T444|T1095=T877;T980=T781;T1046=T559;T1016=[{T980:T866,T1095:T559,T828:T559},{T980:T818,T1095:T559,T828:T559}];T827=[]
+N|T472|T1095=T877;T980=T919;T1046=T559;T1016=[{T980:T916,T1095:T559,T828:T559},{T980:T973,T1095:T559,T828:T140}];T827=[]
+N|T487|T1095=T877;T980=T1116;T1046=T559;T1016=[{T980:T868,T1095:T559,T828:T559},{T980:T819,T1095:T559,T828:T559},{T980:T768,T1095:T559,T828:T585}];T827=[]
+N|T470|T1095=T877;T980=T899;T1046=T559;T1016=[{T980:T1029,T1095:T559,T828:T559}];T827=[]
+N|T454|T1095=T877;T980=T879;T1046=T559;T1016=[{T980:T834,T1095:T559,T828:T559}];T827=[]
+N|T455|T1095=T877;T980=T880;T1046=T559;T1016=[{T980:T834,T1095:T559,T828:T559},{T980:T856,T1095:T559,T828:T559},{T980:T907,T1095:T559,T828:T559}];T827=[]
+N|T479|T1095=T877;T980=T1036;T1046=T559;T1016=[{T980:T868,T1095:T559,T828:T559}];T827=[]
+N|T485|T1095=T877;T980=T1052;T1046=T559;T1016=[{T980:T819,T1095:T559,T828:T559},{T980:T832,T1095:T559,T828:T40}];T827=[]
+N|T650|T1095=T1109;T980=T867;T1108=T251;T1096=T584
+N|T665|T1095=T1109;T980=T920;T1108=T252;T1096=T583
+N|T594|T1095=T1109;T980=T253;T1108=T1008;T1096=T994
+N|T648|T1095=T1109;T980=T864;T1108=T39;T1096=T1020
+N|T733|T1095=T1109;T980=T1094;T1108=T918;T1096=T78
+N|T593|T1095=T1109;T980=T176;T1108=T1056;T1096=T72
+N|T637|T1095=T1109;T980=T844;T1108=T917;T1096=T83
+N|T714|T1095=T1109;T980=T1040;T1108=T1041;T1096=T1040
+N|T627|T1095=T1109;T980=T818;T1108=T141;T1096=T905
+N|T683|T1095=T1109;T980=T976;T1108=T127;T1096=T559
+N|T640|T1095=T1109;T980=T848;T1108=T128;T1096=T559
+N|T710|T1095=T1109;T980=T1029;T1108=T1010;T1096=T833
+N|T653|T1095=T1109;T980=T874;T1108=T562;T1096=T906
+N|T745|T1095=T1109;T980=T1134;T1108=T748;T1096=T1015
+N|T599|T1095=T1109;T980=T559;T1108=T751;T1096=T907
+N|T722|T1095=T1109;T980=T1055;T1108=T751;T1096=T559
+N|T630|T1095=T1109;T980=T834;T1108=T1006;T1096=T559
+N|T651|T1095=T1109;T980=T868;T1108=T1007;T1096=T559
+N|T392|T1095=T816;T817=T176;T819=T19;T943=T233;T770=T888;T1077=[]
+N|T317|T1095=T816;T817=T176;T819=T21;T943=T177;T770=T1049;T1077=[]
+N|T351|T1095=T816;T817=T176;T819=T23;T943=T206;T770=T1050;T1077=[]
+N|T361|T1095=T816;T817=T135;T819=T68;T943=T215;T770=T559;T1077=[]
+N|T366|T1095=T816;T817=T135;T819=T60;T943=T218;T770=T559;T1077=[]
+N|T368|T1095=T816;T817=T135;T819=T86;T943=T220;T770=T559;T1077=[]
+N|T372|T1095=T816;T817=T176;T819=T14;T943=T223;T770=T952;T1077=[]
+N|T381|T1095=T816;T817=T135;T819=T59;T943=T231;T770=T559;T1077=[]
+N|T385|T1095=T816;T817=T135;T819=T56;T943=T235;T770=T559;T1077=[]
+N|T388|T1095=T816;T817=T135;T819=T77;T943=T238;T770=T559;T1077=[]
+N|T396|T1095=T816;T817=T176;T819=T12;T943=T242;T770=T857;T1077=[]
+N|T402|T1095=T816;T817=T135;T819=T87;T943=T247;T770=T559;T1077=[]
+N|T271|T1095=T816;T817=T135;T819=T71;T943=T142;T770=T559;T1077=[]
+N|T273|T1095=T816;T817=T135;T819=T82;T943=T144;T770=T559;T1077=[]
+N|T274|T1095=T816;T817=T135;T819=T84;T943=T145;T770=T559;T1077=[]
+N|T278|T1095=T816;T817=T176;T819=T9;T943=T149;T770=T781;T1077=[]
+N|T283|T1095=T816;T817=T135;T819=T61;T943=T153;T770=T559;T1077=[]
+N|T284|T1095=T816;T817=T135;T819=T55;T943=T154;T770=T559;T1077=[]
+N|T289|T1095=T816;T817=T176;T819=T10;T943=T159;T770=T919;T1077=[]
+N|T293|T1095=T816;T817=T176;T819=T11;T943=T162;T770=T1116;T1077=[]
+N|T299|T1095=T816;T817=T135;T819=T57;T943=T166;T770=T559;T1077=[]
+N|T303|T1095=T816;T817=T135;T819=T70;T943=T168;T770=T559;T1077=[]
+N|T304|T1095=T816;T817=T135;T819=T64;T943=T169;T770=T559;T1077=[]
+N|T306|T1095=T816;T817=T135;T819=T67;T943=T171;T770=T559;T1077=[]
+N|T308|T1095=T816;T817=T135;T819=T92;T943=T173;T770=T559;T1077=[]
+N|T313|T1095=T816;T817=T176;T819=T13;T943=T175;T770=T899;T1077=[]
+N|T315|T1095=T816;T817=T135;T819=T74;T943=T178;T770=T559;T1077=[]
+N|T316|T1095=T816;T817=T135;T819=T63;T943=T179;T770=T559;T1077=[]
+N|T318|T1095=T816;T817=T135;T819=T58;T943=T181;T770=T559;T1077=[]
+N|T321|T1095=T816;T817=T176;T819=T20;T943=T183;T770=T879;T1077=[]
+N|T326|T1095=T816;T817=T176;T819=T25;T943=T187;T770=T880;T1077=[]
+N|T334|T1095=T816;T817=T135;T819=T103;T943=T189;T770=T559;T1077=[]
+N|T335|T1095=T816;T817=T135;T819=T97;T943=T190;T770=T559;T1077=[]
+N|T336|T1095=T816;T817=T135;T819=T108;T943=T191;T770=T559;T1077=[]
+N|T337|T1095=T816;T817=T176;T819=T16;T943=T192;T770=T1036;T1077=[]
+N|T339|T1095=T816;T817=T135;T819=T56;T943=T196;T770=T559;T1077=[]
+N|T340|T1095=T816;T817=T135;T819=T81;T943=T197;T770=T559;T1077=[]
+N|T343|T1095=T816;T817=T176;T819=T22;T943=T199;T770=T1052;T1077=[]
+N|T345|T1095=T816;T817=T135;T819=T68;T943=T202;T770=T559;T1077=[]
+N|T346|T1095=T816;T817=T135;T819=T62;T943=T203;T770=T559;T1077=[]
+N|T349|T1095=T816;T817=T135;T819=T92;T943=T204;T770=T559;T1077=[]
+N|T422|T1095=T1086;T848=T769;T865=T132;T1027=T1011
+N|T426|T1095=T864;T1017=T962;T848=T590;T865=T573
+N|T514|T1095=T908;T980=T792
+N|T546|T1095=T908;T980=T1032
+N|T506|T1095=T908;T980=T556
+N|T531|T1095=T908;T980=T932
+N|T538|T1095=T908;T980=T939
+N|T548|T1095=T908;T980=T1091
+N|T501|T1095=T908;T980=T409
+N|T541|T1095=T908;T980=T964
+N|T509|T1095=T908;T980=T574
+N|T549|T1095=T908;T980=T1097
+N|T540|T1095=T908;T980=T958
+N|T513|T1095=T908;T980=T589
+N|T543|T1095=T908;T980=T984
+N|T498|T1095=T908;T980=T258
+N|T515|T1095=T908;T980=T798
+N|T547|T1095=T908;T980=T1067
+N|T511|T1095=T908;T980=T577
+N|T518|T1095=T908;T980=T811
+N|T523|T1095=T908;T980=T870
+N|T530|T1095=T908;T980=T931
+N|T508|T1095=T908;T980=T564
+N|T517|T1095=T908;T980=T805
+N|T270|T1095=T789;T980=T489
+N|T474|T1095=T877;T980=T953;T1046=T559;T1016=[{T980:T979,T1095:T559,T828:T559}];T827=[]
+N|T477|T1095=T877;T980=T1023;T1046=T559;T1016=[{T980:T1057,T1095:T559,T828:T559}];T827=[]
+N|T443|T1095=T877;T980=T766;T1046=T559;T1016=[{T980:T1057,T1095:T559,T828:T559}];T827=[]
+N|T478|T1095=T877;T980=T1035;T1046=T559;T1016=[{T980:T1057,T1095:T559,T828:T559}];T827=[]
+N|T471|T1095=T877;T980=T915;T1046=T559;T1016=[{T980:T1057,T1095:T559,T828:T559}];T827=[]
+N|T475|T1095=T877;T980=T977;T1046=T559;T1016=[{T980:T1057,T1095:T559,T828:T559}];T827=[]
+N|T476|T1095=T877;T980=T978;T1046=T559;T1016=[{T980:T1057,T1095:T559,T828:T559}];T827=[]
+N|T445|T1095=T877;T980=T784;T1046=T559;T1016=[{T980:T1057,T1095:T559,T828:T559}];T827=[]
+N|T446|T1095=T877;T980=T797;T1046=T559;T1016=[{T980:T1057,T1095:T559,T828:T559}];T827=[]
+N|T486|T1095=T877;T980=T1099;T1046=T559;T1016=[{T980:T1057,T1095:T559,T828:T559}];T827=[]
+N|T448|T1095=T877;T980=T821;T1046=T559;T1016=[{T980:T1057,T1095:T559,T828:T559}];T827=[]
+N|T452|T1095=T877;T980=T875;T1046=T559;T1016=[{T980:T1057,T1095:T559,T828:T559}];T827=[]
+N|T482|T1095=T877;T980=T1047;T1046=T559;T1016=[{T980:T998,T1095:T559,T828:T559},{T980:T866,T1095:T559,T828:T559},{T980:T1026,T1095:T559,T828:T559}];T827=[]
+N|T702|T1095=T1109;T980=T1013;T1108=T586;T1096=T559
+N|T719|T1095=T1109;T980=T1051;T1108=T586;T1096=T559
+N|T693|T1095=T1109;T980=T992;T1108=T205;T1096=T559
+N|T610|T1095=T1109;T980=T771;T1108=T1003;T1096=T559
+N|T658|T1095=T1109;T980=T900;T1108=T260;T1096=T559
+N|T659|T1095=T1109;T980=T901;T1108=T259;T1096=T559
+N|T676|T1095=T1109;T980=T960;T1108=T261;T1096=T559
+N|T677|T1095=T1109;T980=T961;T1108=T262;T1096=T559
+N|T728|T1095=T1109;T980=T1086;T1108=T47;T1096=T941
+N|T639|T1095=T1109;T980=T846;T1108=T566;T1096=T559
+N|T661|T1095=T1109;T980=T903;T1108=T559;T1096=T559
+N|T678|T1095=T1109;T980=T963;T1108=T967;T1096=T559
+N|T680|T1095=T1109;T980=T972;T1108=T968;T1096=T559
+N|T679|T1095=T1109;T980=T971;T1108=T966;T1096=T559
+N|T738|T1095=T1109;T980=T1104;T1108=T969;T1096=T559
+N|T644|T1095=T1109;T980=T853;T1108=T965;T1096=T559
+N|T619|T1095=T1109;T980=T790;T1108=T806;T1096=T559
+N|T623|T1095=T1109;T980=T798;T1108=T799;T1096=T559
+N|T687|T1095=T1109;T980=T984;T1108=T985;T1096=T559
+N|T626|T1095=T1109;T980=T811;T1108=T812;T1096=T559
+N|T620|T1095=T1109;T980=T792;T1108=T793;T1096=T559
+N|T624|T1095=T1109;T980=T805;T1108=T807;T1096=T559
+N|T732|T1095=T1109;T980=T1090;T1108=T1092;T1096=T559
+N|T706|T1095=T1109;T980=T1024;T1108=T1060;T1096=T1066
+N|T697|T1095=T1109;T980=T998;T1108=T248;T1096=T1129
+N|T739|T1095=T1109;T980=T1106;T1108=T1105;T1096=T559
+N|T713|T1095=T1109;T980=T1039;T1108=T854;T1096=T1131
+N|T642|T1095=T1109;T980=T851;T1108=T1068;T1096=T559
+N|T643|T1095=T1109;T980=T852;T1108=T1062;T1096=T1121
+N|T721|T1095=T1109;T980=T1054;T1108=T1064;T1096=T559
+N|T708|T1095=T1109;T980=T1026;T1108=T1063;T1096=T559
+N|T633|T1095=T1109;T980=T838;T1108=T1071;T1096=T559
+N|T695|T1095=T1109;T980=T996;T1108=T872;T1096=T559
+N|T699|T1095=T1109;T980=T1000;T1108=T250;T1096=T1128
+N|T685|T1095=T1109;T980=T981;T1108=T585;T1096=T559
+N|T591|T1095=T1109;T980=T134;T1108=T912;T1096=T954
+N|T634|T1095=T1109;T980=T839;T1108=T751;T1096=T559
+N|T718|T1095=T1109;T980=T1048;T1108=T751;T1096=T559
+N|T652|T1095=T1109;T980=T869;T1108=T1070;T1096=T559
+N|T670|T1095=T1109;T980=T946;T1108=T808;T1096=T559
+N|T688|T1095=T1109;T980=T987;T1108=T1118;T1096=T559
+N|T717|T1095=T1109;T980=T1045;T1108=T1033;T1096=T559
+N|T744|T1095=T1109;T980=T1133;T1108=T561;T1096=T1125
+N|T694|T1095=T1109;T980=T995;T1108=T871;T1096=T559
+N|T632|T1095=T1109;T980=T837;T1108=T835;T1096=T1119
+N|T691|T1095=T1109;T980=T990;T1108=T791;T1096=T1127
+N|T712|T1095=T1109;T980=T1031;T1108=T248;T1096=T1130
+N|T675|T1095=T1109;T980=T957;T1108=T1061;T1096=T559
+N|T698|T1095=T1109;T980=T999;T1108=T1061;T1096=T559
+N|T736|T1095=T1109;T980=T1102;T1108=T913;T1096=T559
+N|T622|T1095=T1109;T980=T796;T1108=T800;T1096=T559
+N|T735|T1095=T1109;T980=T1100;T1108=T1065;T1096=T559
+N|T686|T1095=T1109;T980=T983;T1108=T813;T1096=T559
+N|T689|T1095=T1109;T980=T988;T1108=T1058;T1096=T559
+N|T720|T1095=T1109;T980=T1053;T1108=T1059;T1096=T559
+N|T743|T1095=T1109;T980=T1114;T1108=T578;T1096=T559
+N|T613|T1095=T1109;T980=T776;T1108=T1115;T1096=T559
+N|T701|T1095=T1109;T980=T1012;T1108=T777;T1096=T559
+N|T607|T1095=T1109;T980=T756;T1108=T249;T1096=T559
+N|T707|T1095=T1109;T980=T1025;T1108=T1005;T1096=T559
+N|T662|T1095=T1109;T980=T907;T1108=T1004;T1096=T559
+N|T649|T1095=T1109;T980=T866;T1108=T911;T1096=T1123
+N|T724|T1095=T1109;T980=T1073;T1108=T1117;T1096=T559
+N|T747|T1095=T1109;T980=T1136;T1108=T1074;T1096=T37
+N|T700|T1095=T1109;T980=T1001;T1108=T914;T1096=T559
+N|T606|T1095=T1109;T980=T755;T1108=T249;T1096=T559
+N|T287|T1095=T816;T817=T198;T819=T120;T943=T155;T770=T559;T1077=[T582]
+N|T291|T1095=T816;T817=T135;T819=T51;T943=T157;T770=T559;T1077=[]
+N|T294|T1095=T816;T817=T135;T819=T52;T943=T161;T770=T559;T1077=[]
+N|T310|T1095=T816;T817=T135;T819=T76;T943=T170;T770=T559;T1077=[]
+N|T328|T1095=T816;T817=T135;T819=T66;T943=T186;T770=T559;T1077=[]
+N|T331|T1095=T816;T817=T135;T819=T98;T943=T188;T770=T559;T1077=[]
+N|T347|T1095=T816;T817=T135;T819=T122;T943=T201;T770=T559;T1077=[]
+N|T356|T1095=T816;T817=T135;T819=T50;T943=T211;T770=T559;T1077=[]
+N|T369|T1095=T816;T817=T135;T819=T88;T943=T221;T770=T559;T1077=[]
+N|T344|T1095=T816;T817=T135;T819=T91;T943=T200;T770=T559;T1077=[]
+N|T350|T1095=T816;T817=T135;T819=T69;T943=T207;T770=T559;T1077=[]
+N|T352|T1095=T816;T817=T135;T819=T89;T943=T208;T770=T559;T1077=[]
+N|T353|T1095=T816;T817=T135;T819=T124;T943=T209;T770=T559;T1077=[]
+N|T355|T1095=T816;T817=T135;T819=T125;T943=T212;T770=T559;T1077=[]
+N|T424|T1095=T864;T1017=T959;T848=T590;T865=T573
+N|T674|T1095=T1109;T980=T956;T1108=T858;T1096=T559
+N|T673|T1095=T1109;T980=T955;T1108=T1009;T1096=T559
+N|T383|T1095=T816;T817=T176;T819=T15;T943=T224;T770=T953;T1077=[]
+N|T323|T1095=T816;T817=T135;T819=T65;T943=T180;T770=T559;T1077=[]
+N|T330|T1095=T816;T817=T135;T819=T53;T943=T188;T770=T559;T1077=[]
+N|T418|T1095=T864;T1017=T814;T848=T590;T865=T573
+N|T468|T1095=T877;T980=T893;T1046=T559;T1016=[{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T324|T1095=T816;T817=T176;T819=T32;T943=T184;T770=T559;T1077=[]
+N|T431|T1095=T1086;T848=T1107;T865=T132;T1027=T1011
+N|T428|T1095=T1086;T848=T769;T865=T132;T1027=T1011
+N|T429|T1095=T1086;T848=T769;T865=T132;T1027=T1011
+N|T432|T1095=T1086;T848=T1107;T865=T132;T1027=T1011
+N|T430|T1095=T1086;T848=T1107;T865=T132;T1027=T1011
+N|T419|T1095=T772;T848=T590;T865=T1;T1027=T1078
+N|T420|T1095=T772;T848=T590;T865=T1;T1027=T1078
+N|T425|T1095=T1086;T848=T769;T865=T132;T1027=T1011
+N|T437|T1095=T864;T1017=T1080;T848=T590;T865=T573
+N|T729|T1095=T1109;T980=T1087;T1108=T2;T1096=T559
+N|T600|T1095=T1109;T980=T569;T1108=T587;T1096=T571
+N|T730|T1095=T1109;T980=T1088;T1108=T2;T1096=T559
+N|T604|T1095=T1109;T980=T588;T1108=T46;T1096=T560
+N|T631|T1095=T1109;T980=T836;T1108=T748;T1096=T559
+N|T638|T1095=T1109;T980=T845;T1108=T565;T1096=T942
+N|T647|T1095=T1109;T980=T862;T1108=T269;T1096=T559
+N|T646|T1095=T1109;T980=T860;T1108=T863;T1096=T559
+N|T645|T1095=T1109;T980=T859;T1108=T861;T1096=T559
+N|T611|T1095=T1109;T980=T773;T1108=T775;T1096=T559
+N|T605|T1095=T1109;T980=T754;T1108=T748;T1096=T559
+N|T338|T1095=T816;T817=T135;T819=T110;T943=T194;T770=T559;T1077=[]
+N|T354|T1095=T816;T817=T135;T819=T112;T943=T210;T770=T559;T1077=[]
+N|T362|T1095=T816;T817=T135;T819=T115;T943=T215;T770=T559;T1077=[]
+N|T371|T1095=T816;T817=T135;T819=T113;T943=T222;T770=T559;T1077=[]
+N|T380|T1095=T816;T817=T135;T819=T114;T943=T230;T770=T559;T1077=[]
+N|T390|T1095=T816;T817=T135;T819=T111;T943=T238;T770=T559;T1077=[]
+N|T397|T1095=T816;T817=T176;T819=T26;T943=T242;T770=T559;T1077=[]
+N|T277|T1095=T816;T817=T176;T819=T5;T943=T148;T770=T559;T1077=[]
+N|T286|T1095=T816;T817=T176;T819=T6;T943=T156;T770=T559;T1077=[]
+N|T298|T1095=T816;T817=T176;T819=T7;T943=T165;T770=T559;T1077=[]
+N|T436|T1095=T864;T1017=T1079;T848=T590;T865=T573
+N|T496|T1095=T908;T980=T254
+N|T528|T1095=T908;T980=T929
+N|T535|T1095=T908;T980=T936
+N|T529|T1095=T908;T980=T930
+N|T500|T1095=T908;T980=T407
+N|T525|T1095=T908;T980=T926
+N|T510|T1095=T908;T980=T575
+N|T447|T1095=T877;T980=T820;T1046=T559;T1016=[{T980:T922,T1095:T559,T828:T559},{T980:T997,T1095:T559,T828:T559}];T827=[]
+N|T449|T1095=T877;T980=T822;T1046=T559;T1016=[{T980:T1111,T1095:T559,T828:T559},{T980:T944,T1095:T559,T828:T559}];T827=[]
+N|T666|T1095=T1109;T980=T922;T1108=T751;T1096=T1124
+N|T703|T1095=T1109;T980=T1014;T1108=T921;T1096=T559
+N|T681|T1095=T1109;T980=T974;T1108=T1117;T1096=T559
+N|T636|T1095=T1109;T980=T841;T1108=T567;T1096=T1120
+N|T704|T1095=T1109;T980=T1018;T1108=T44;T1096=T559
+N|T741|T1095=T1109;T980=T1111;T1108=T268;T1096=T559
+N|T684|T1095=T1109;T980=T980;T1108=T45;T1096=T559
+N|T629|T1095=T1109;T980=T831;T1108=T42;T1096=T559
+N|T734|T1095=T1109;T980=T1095;T1108=T48;T1096=T559
+N|T635|T1095=T1109;T980=T840;T1108=T41;T1096=T559
+N|T664|T1095=T1109;T980=T910;T1108=T576;T1096=T1126
+N|T742|T1095=T1109;T980=T1112;T1108=T412;T1096=T559
+N|T325|T1095=T816;T817=T135;T819=T101;T943=T185;T770=T559;T1077=[]
+N|T327|T1095=T816;T817=T135;T819=T99;T943=T186;T770=T559;T1077=[]
+N|T332|T1095=T816;T817=T135;T819=T100;T943=T188;T770=T559;T1077=[]
+N|T379|T1095=T816;T817=T135;T819=T123;T943=T230;T770=T559;T1077=[]
+N|T440|T1095=T864;T1017=T1083;T848=T590;T865=T573
+N|T516|T1095=T908;T980=T802
+N|T731|T1095=T1109;T980=T1089;T1108=T826;T1096=T559
+N|T625|T1095=T1109;T980=T810;T1108=T264;T1096=T559
+N|T621|T1095=T1109;T980=T795;T1108=T263;T1096=T559
+N|T696|T1095=T1109;T980=T997;T1108=T565;T1096=T559
+N|T690|T1095=T1109;T980=T989;T1108=T808;T1096=T559
+N|T740|T1095=T1109;T980=T1110;T1108=T803;T1096=T559
+N|T715|T1095=T1109;T980=T1042;T1108=T804;T1096=T559
+N|T726|T1095=T1109;T980=T1084;T1108=T43;T1096=T559
+N|T727|T1095=T1109;T980=T1085;T1108=T1043;T1096=T559
+N|T280|T1095=T816;T817=T135;T819=T76;T943=T146;T770=T559;T1077=[]
+N|T312|T1095=T816;T817=T135;T819=T75;T943=T170;T770=T559;T1077=[]
+N|T364|T1095=T816;T817=T135;T819=T121;T943=T217;T770=T559;T1077=[]
+N|T367|T1095=T816;T817=T135;T819=T126;T943=T219;T770=T559;T1077=[]
+N|T373|T1095=T816;T817=T135;T819=T90;T943=T225;T770=T559;T1077=[]
+N|T374|T1095=T816;T817=T135;T819=T107;T943=T226;T770=T559;T1077=[]
+N|T375|T1095=T816;T817=T135;T819=T106;T943=T227;T770=T559;T1077=[]
+N|T378|T1095=T816;T817=T135;T819=T73;T943=T229;T770=T559;T1077=[]
+N|T382|T1095=T816;T817=T135;T819=T79;T943=T232;T770=T559;T1077=[]
+N|T387|T1095=T816;T817=T135;T819=T85;T943=T237;T770=T559;T1077=[]
+N|T391|T1095=T816;T817=T135;T819=T80;T943=T239;T770=T559;T1077=[]
+N|T438|T1095=T864;T1017=T1081;T848=T590;T865=T573
+N|T532|T1095=T908;T980=T933
+N|T537|T1095=T908;T980=T938
+N|T505|T1095=T908;T980=T552
+N|T542|T1095=T908;T980=T982
+N|T507|T1095=T908;T980=T557
+N|T503|T1095=T908;T980=T488
+N|T524|T1095=T908;T980=T925
+N|T660|T1095=T1109;T980=T902;T1108=T586;T1096=T133
+N|T654|T1095=T1109;T980=T878;T1108=T265;T1096=T193
+N|T671|T1095=T1109;T980=T947;T1108=T554;T1096=T559
+N|T656|T1095=T1109;T980=T897;T1108=T948;T1096=T559
+N|T672|T1095=T1109;T980=T949;T1108=T553;T1096=T559
+N|T669|T1095=T1109;T980=T944;T1108=T945;T1096=T559
+N|T608|T1095=T1109;T980=T764;T1108=T750;T1096=T559
+N|T609|T1095=T1109;T980=T765;T1108=T749;T1096=T559
+N|T657|T1095=T1109;T980=T898;T1108=T950;T1096=T559
+N|T655|T1095=T1109;T980=T895;T1108=T558;T1096=T559
+N|T692|T1095=T1109;T980=T991;T1108=T843;T1096=T896
+N|T711|T1095=T1109;T980=T1030;T1108=T36;T1096=T559
+N|T342|T1095=T816;T817=T135;T819=T96;T943=T176;T770=T559;T1077=[]
+N|T296|T1095=T816;T817=T135;T819=T94;T943=T161;T770=T559;T1077=[]
+N|T301|T1095=T816;T817=T135;T819=T49;T943=T163;T770=T559;T1077=[]
+N|T329|T1095=T816;T817=T176;T819=T4;T943=T186;T770=T559;T1077=[]
+N|T550|T1095=T767;T980=T1098;T1101=T1
+N|T439|T1095=T864;T1017=T1082;T848=T590;T865=T573
+N|T295|T1095=T816;T817=T135;T819=T95;T943=T161;T770=T559;T1077=[]
+N|T357|T1095=T816;T817=T135;T819=T110;T943=T211;T770=T559;T1077=[]
+N|T360|T1095=T816;T817=T135;T819=T112;T943=T214;T770=T559;T1077=[]
+N|T370|T1095=T816;T817=T135;T819=T115;T943=T221;T770=T559;T1077=[]
+N|T376|T1095=T816;T817=T135;T819=T113;T943=T227;T770=T559;T1077=[]
+N|T386|T1095=T816;T817=T135;T819=T114;T943=T236;T770=T559;T1077=[]
+N|T395|T1095=T816;T817=T135;T819=T111;T943=T241;T770=T559;T1077=[]
+N|T400|T1095=T816;T817=T176;T819=T26;T943=T245;T770=T559;T1077=[]
+N|T281|T1095=T816;T817=T176;T819=T5;T943=T151;T770=T559;T1077=[]
+N|T290|T1095=T816;T817=T176;T819=T6;T943=T160;T770=T559;T1077=[]
+N|T302|T1095=T816;T817=T176;T819=T7;T943=T168;T770=T559;T1077=[]
+N|T319|T1095=T816;T817=T176;T819=T3;T943=T182;T770=T559;T1077=[]
+L|T433|T493|T536
+L|T433|T493|T512
+L|T433|T493|T495
+L|T433|T493|T526
+L|T433|T404|T465
+L|T433|T491|T725
+L|T433|T491|T737
+L|T433|T491|T596
+L|T433|T491|T615
+L|T433|T490|T285
+L|T433|T490|T333
+L|T435|T404|T480
+L|T435|T404|T481
+L|T435|T404|T453
+L|T435|T490|T359
+L|T435|T490|T300
+L|T435|T490|T341
+L|T434|T493|T497
+L|T434|T493|T534
+L|T434|T493|T533
+L|T434|T493|T522
+L|T434|T493|T527
+L|T434|T493|T539
+L|T434|T493|T499
+L|T434|T493|T502
+L|T434|T404|T450
+L|T434|T491|T746
+L|T434|T491|T682
+L|T434|T491|T617
+L|T434|T491|T616
+L|T434|T491|T612
+L|T434|T491|T668
+L|T434|T491|T641
+L|T434|T491|T716
+L|T434|T490|T393
+L|T434|T490|T403
+L|T434|T490|T292
+L|T434|T490|T314
+L|T415|T493|T536
+L|T415|T493|T512
+L|T415|T493|T495
+L|T415|T493|T526
+L|T415|T404|T462
+L|T415|T491|T725
+L|T415|T491|T737
+L|T415|T491|T596
+L|T415|T491|T615
+L|T415|T490|T275
+L|T415|T490|T322
+L|T417|T493|T536
+L|T417|T493|T504
+L|T417|T493|T512
+L|T417|T493|T526
+L|T417|T493|T495
+L|T417|T404|T456
+L|T417|T404|T458
+L|T417|T404|T461
+L|T417|T491|T725
+L|T417|T491|T618
+L|T417|T491|T592
+L|T417|T491|T615
+L|T417|T491|T737
+L|T417|T491|T597
+L|T417|T491|T614
+L|T417|T491|T663
+L|T417|T490|T279
+L|T417|T490|T311
+L|T417|T490|T348
+L|T417|T490|T363
+L|T417|T490|T399
+L|T417|T490|T272
+L|T417|T490|T276
+L|T441|T493|T536
+L|T441|T493|T512
+L|T441|T493|T495
+L|T441|T493|T526
+L|T441|T404|T467
+L|T441|T491|T725
+L|T441|T491|T737
+L|T441|T491|T595
+L|T441|T491|T615
+L|T441|T490|T285
+L|T441|T490|T305
+L|T416|T493|T536
+L|T416|T493|T504
+L|T416|T493|T495
+L|T416|T493|T526
+L|T416|T404|T457
+L|T416|T491|T725
+L|T416|T491|T737
+L|T416|T491|T705
+L|T416|T491|T615
+L|T416|T490|T275
+L|T416|T490|T305
+L|T427|T493|T536
+L|T427|T493|T504
+L|T427|T493|T512
+L|T427|T493|T526
+L|T427|T493|T495
+L|T427|T404|T459
+L|T427|T404|T469
+L|T427|T404|T464
+L|T427|T404|T460
+L|T427|T404|T466
+L|T427|T491|T667
+L|T427|T491|T709
+L|T427|T491|T723
+L|T427|T491|T737
+L|T427|T491|T598
+L|T427|T491|T615
+L|T427|T491|T725
+L|T427|T491|T603
+L|T427|T491|T601
+L|T427|T491|T628
+L|T427|T491|T602
+L|T427|T491|T663
+L|T427|T490|T309
+L|T427|T490|T358
+L|T427|T490|T365
+L|T427|T490|T377
+L|T427|T490|T384
+L|T427|T490|T389
+L|T427|T490|T394
+L|T427|T490|T398
+L|T427|T490|T401
+L|T427|T490|T282
+L|T427|T490|T288
+L|T427|T490|T297
+L|T427|T490|T307
+L|T427|T490|T320
+L|T257|T405|T406
+L|T423|T493|T520
+L|T423|T493|T521
+L|T423|T493|T544
+L|T423|T493|T545
+L|T423|T493|T519
+L|T423|T404|T463
+L|T423|T404|T483
+L|T423|T404|T484
+L|T423|T404|T473
+L|T423|T404|T451
+L|T423|T404|T444
+L|T423|T404|T472
+L|T423|T404|T487
+L|T423|T404|T470
+L|T423|T404|T454
+L|T423|T404|T455
+L|T423|T404|T479
+L|T423|T404|T485
+L|T423|T491|T650
+L|T423|T491|T665
+L|T423|T491|T594
+L|T423|T491|T648
+L|T423|T491|T733
+L|T423|T491|T593
+L|T423|T491|T637
+L|T423|T491|T714
+L|T423|T491|T627
+L|T423|T491|T683
+L|T423|T491|T640
+L|T423|T491|T710
+L|T423|T491|T653
+L|T423|T491|T745
+L|T423|T491|T599
+L|T423|T491|T722
+L|T423|T491|T630
+L|T423|T491|T651
+L|T423|T490|T392
+L|T423|T490|T317
+L|T423|T490|T351
+L|T423|T490|T361
+L|T423|T490|T366
+L|T423|T490|T368
+L|T423|T490|T372
+L|T423|T490|T381
+L|T423|T490|T385
+L|T423|T490|T388
+L|T423|T490|T396
+L|T423|T490|T402
+L|T423|T490|T271
+L|T423|T490|T273
+L|T423|T490|T274
+L|T423|T490|T278
+L|T423|T490|T283
+L|T423|T490|T284
+L|T423|T490|T289
+L|T423|T490|T293
+L|T423|T490|T299
+L|T423|T490|T303
+L|T423|T490|T304
+L|T423|T490|T306
+L|T423|T490|T308
+L|T423|T490|T313
+L|T423|T490|T315
+L|T423|T490|T316
+L|T423|T490|T318
+L|T423|T490|T321
+L|T423|T490|T326
+L|T423|T490|T334
+L|T423|T490|T335
+L|T423|T490|T336
+L|T423|T490|T337
+L|T423|T490|T339
+L|T423|T490|T340
+L|T423|T490|T343
+L|T423|T490|T345
+L|T423|T490|T346
+L|T423|T490|T349
+L|T426|T493|T514
+L|T426|T493|T546
+L|T426|T493|T506
+L|T426|T493|T531
+L|T426|T493|T538
+L|T426|T493|T548
+L|T426|T493|T501
+L|T426|T493|T541
+L|T426|T493|T509
+L|T426|T493|T549
+L|T426|T493|T540
+L|T426|T493|T544
+L|T426|T493|T513
+L|T426|T493|T543
+L|T426|T493|T498
+L|T426|T493|T539
+L|T426|T493|T515
+L|T426|T493|T547
+L|T426|T493|T511
+L|T426|T493|T518
+L|T426|T493|T523
+L|T426|T493|T522
+L|T426|T493|T530
+L|T426|T493|T508
+L|T426|T493|T517
+L|T426|T404|T270
+L|T426|T404|T474
+L|T426|T404|T477
+L|T426|T404|T443
+L|T426|T404|T478
+L|T426|T404|T471
+L|T426|T404|T475
+L|T426|T404|T476
+L|T426|T404|T445
+L|T426|T404|T446
+L|T426|T404|T486
+L|T426|T404|T448
+L|T426|T404|T452
+L|T426|T404|T482
+L|T426|T491|T702
+L|T426|T491|T719
+L|T426|T491|T693
+L|T426|T491|T610
+L|T426|T491|T658
+L|T426|T491|T659
+L|T426|T491|T676
+L|T426|T491|T677
+L|T426|T491|T728
+L|T426|T491|T639
+L|T426|T491|T661
+L|T426|T491|T683
+L|T426|T491|T592
+L|T426|T491|T678
+L|T426|T491|T680
+L|T426|T491|T679
+L|T426|T491|T738
+L|T426|T491|T644
+L|T426|T491|T619
+L|T426|T491|T623
+L|T426|T491|T687
+L|T426|T491|T626
+L|T426|T491|T620
+L|T426|T491|T624
+L|T426|T491|T732
+L|T426|T491|T706
+L|T426|T491|T697
+L|T426|T491|T739
+L|T426|T491|T713
+L|T426|T491|T642
+L|T426|T491|T643
+L|T426|T491|T721
+L|T426|T491|T708
+L|T426|T491|T633
+L|T426|T491|T695
+L|T426|T491|T699
+L|T426|T491|T685
+L|T426|T491|T591
+L|T426|T491|T634
+L|T426|T491|T718
+L|T426|T491|T652
+L|T426|T491|T670
+L|T426|T491|T688
+L|T426|T491|T717
+L|T426|T491|T744
+L|T426|T491|T694
+L|T426|T491|T651
+L|T426|T491|T632
+L|T426|T491|T691
+L|T426|T491|T712
+L|T426|T491|T714
+L|T426|T491|T637
+L|T426|T491|T675
+L|T426|T491|T705
+L|T426|T491|T698
+L|T426|T491|T736
+L|T426|T491|T622
+L|T426|T491|T735
+L|T426|T491|T686
+L|T426|T491|T648
+L|T426|T491|T689
+L|T426|T491|T720
+L|T426|T491|T743
+L|T426|T491|T613
+L|T426|T491|T701
+L|T426|T491|T607
+L|T426|T491|T707
+L|T426|T491|T662
+L|T426|T491|T649
+L|T426|T491|T724
+L|T426|T491|T747
+L|T426|T491|T599
+L|T426|T491|T700
+L|T426|T491|T606
+L|T426|T490|T287
+L|T426|T490|T291
+L|T426|T490|T294
+L|T426|T490|T310
+L|T426|T490|T328
+L|T426|T490|T331
+L|T426|T490|T347
+L|T426|T490|T356
+L|T426|T490|T369
+L|T426|T490|T344
+L|T426|T490|T350
+L|T426|T490|T352
+L|T426|T490|T353
+L|T426|T490|T355
+L|T424|T493|T520
+L|T424|T493|T544
+L|T424|T404|T474
+L|T424|T491|T594
+L|T424|T491|T674
+L|T424|T491|T719
+L|T424|T491|T673
+L|T424|T491|T640
+L|T424|T490|T383
+L|T424|T490|T323
+L|T424|T490|T330
+L|T418|T493|T536
+L|T418|T493|T512
+L|T418|T493|T495
+L|T418|T493|T526
+L|T418|T404|T468
+L|T418|T491|T725
+L|T418|T491|T737
+L|T418|T491|T596
+L|T418|T491|T615
+L|T418|T490|T279
+L|T418|T490|T324
+L|T437|T493|T497
+L|T437|T493|T534
+L|T437|T493|T533
+L|T437|T493|T522
+L|T437|T493|T527
+L|T437|T493|T539
+L|T437|T493|T531
+L|T437|T493|T508
+L|T437|T493|T499
+L|T437|T493|T544
+L|T437|T493|T502
+L|T437|T491|T702
+L|T437|T491|T610
+L|T437|T491|T729
+L|T437|T491|T597
+L|T437|T491|T600
+L|T437|T491|T730
+L|T437|T491|T604
+L|T437|T491|T631
+L|T437|T491|T638
+L|T437|T491|T647
+L|T437|T491|T682
+L|T437|T491|T646
+L|T437|T491|T645
+L|T437|T491|T668
+L|T437|T491|T611
+L|T437|T491|T716
+L|T437|T491|T632
+L|T437|T491|T605
+L|T437|T490|T338
+L|T437|T490|T354
+L|T437|T490|T362
+L|T437|T490|T371
+L|T437|T490|T380
+L|T437|T490|T390
+L|T437|T490|T397
+L|T437|T490|T277
+L|T437|T490|T286
+L|T437|T490|T298
+L|T436|T493|T496
+L|T436|T493|T528
+L|T436|T493|T535
+L|T436|T493|T529
+L|T436|T493|T500
+L|T436|T493|T499
+L|T436|T493|T525
+L|T436|T493|T510
+L|T436|T404|T447
+L|T436|T404|T449
+L|T436|T491|T666
+L|T436|T491|T703
+L|T436|T491|T681
+L|T436|T491|T636
+L|T436|T491|T704
+L|T436|T491|T741
+L|T436|T491|T639
+L|T436|T491|T684
+L|T436|T491|T629
+L|T436|T491|T734
+L|T436|T491|T635
+L|T436|T491|T664
+L|T436|T491|T742
+L|T436|T490|T325
+L|T436|T490|T327
+L|T436|T490|T332
+L|T436|T490|T379
+L|T440|T493|T520
+L|T440|T493|T516
+L|T440|T493|T523
+L|T440|T493|T522
+L|T440|T493|T530
+L|T440|T493|T498
+L|T440|T493|T539
+L|T440|T493|T508
+L|T440|T493|T544
+L|T440|T493|T531
+L|T440|T493|T547
+L|T440|T493|T517
+L|T440|T404|T474
+L|T440|T404|T478
+L|T440|T491|T702
+L|T440|T491|T731
+L|T440|T491|T610
+L|T440|T491|T625
+L|T440|T491|T621
+L|T440|T491|T624
+L|T440|T491|T696
+L|T440|T491|T694
+L|T440|T491|T599
+L|T440|T491|T708
+L|T440|T491|T721
+L|T440|T491|T591
+L|T440|T491|T652
+L|T440|T491|T690
+L|T440|T491|T740
+L|T440|T491|T715
+L|T440|T491|T726
+L|T440|T491|T727
+L|T440|T491|T662
+L|T440|T491|T722
+L|T440|T491|T653
+L|T440|T491|T714
+L|T440|T491|T606
+L|T440|T490|T280
+L|T440|T490|T312
+L|T440|T490|T364
+L|T440|T490|T367
+L|T440|T490|T373
+L|T440|T490|T374
+L|T440|T490|T375
+L|T440|T490|T378
+L|T440|T490|T382
+L|T440|T490|T387
+L|T440|T490|T391
+L|T438|T493|T532
+L|T438|T493|T535
+L|T438|T493|T522
+L|T438|T493|T530
+L|T438|T493|T500
+L|T438|T493|T498
+L|T438|T493|T537
+L|T438|T493|T505
+L|T438|T493|T539
+L|T438|T493|T542
+L|T438|T493|T544
+L|T438|T493|T507
+L|T438|T493|T503
+L|T438|T493|T524
+L|T438|T491|T660
+L|T438|T491|T610
+L|T438|T491|T654
+L|T438|T491|T728
+L|T438|T491|T636
+L|T438|T491|T671
+L|T438|T491|T656
+L|T438|T491|T672
+L|T438|T491|T669
+L|T438|T491|T608
+L|T438|T491|T609
+L|T438|T491|T657
+L|T438|T491|T655
+L|T438|T491|T692
+L|T438|T491|T615
+L|T438|T491|T742
+L|T438|T491|T711
+L|T438|T490|T342
+L|T438|T490|T296
+L|T438|T490|T301
+L|T438|T490|T329
+L|T438|T494|T550
+L|T439|T493|T532
+L|T439|T493|T535
+L|T439|T493|T522
+L|T439|T493|T530
+L|T439|T493|T500
+L|T439|T493|T498
+L|T439|T493|T537
+L|T439|T493|T505
+L|T439|T493|T539
+L|T439|T493|T542
+L|T439|T493|T544
+L|T439|T493|T507
+L|T439|T493|T503
+L|T439|T493|T524
+L|T439|T491|T660
+L|T439|T491|T610
+L|T439|T491|T654
+L|T439|T491|T729
+L|T439|T491|T597
+L|T439|T491|T600
+L|T439|T491|T730
+L|T439|T491|T604
+L|T439|T491|T703
+L|T439|T491|T671
+L|T439|T491|T656
+L|T439|T491|T672
+L|T439|T491|T669
+L|T439|T491|T608
+L|T439|T491|T609
+L|T439|T491|T657
+L|T439|T491|T655
+L|T439|T491|T692
+L|T439|T491|T615
+L|T439|T491|T742
+L|T439|T491|T711
+L|T439|T490|T342
+L|T439|T490|T295
+L|T439|T490|T301
+L|T439|T490|T357
+L|T439|T490|T360
+L|T439|T490|T370
+L|T439|T490|T376
+L|T439|T490|T386
+L|T439|T490|T395
+L|T439|T490|T400
+L|T439|T490|T281
+L|T439|T490|T290
+L|T439|T490|T302
+L|T439|T490|T319
+L|T439|T494|T550
