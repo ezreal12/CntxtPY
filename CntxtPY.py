@@ -641,8 +641,8 @@ class PythonCodeKnowledgeGraph:
     def save_graph(self, output_path: str):
         """Save the knowledge graph to a JSON file."""
         try:
-            # Convert graph to JSON format with explicit edges keyword to suppress FutureWarning
-            data = json_graph.node_link_data(self.graph, edges="links")
+            # Convert graph to JSON format
+            data = json_graph.node_link_data(self.graph)
 
             # Prepare metadata
             metadata = {
